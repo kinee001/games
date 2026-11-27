@@ -72,3 +72,5 @@ node tests/client.test.mjs
 开发服务器用仅供本机 QA 的内存存储；线上使用 R2。构建把 HTML、规则引擎和 API 嵌入 dist/server/index.js。发布包根目录包含 .openai/hosting.json 与 dist/server/index.js。
 
 亮主后，亮出的级牌按玩家相对座位展示，不再在牌桌中央重复姓名和亮主文字。
+
+牌桌与手牌区使用同一连续背景，取消围栏和手牌标题。选错花色、张数不足、弃牌超分及服务端拒绝出牌时，用弹窗解释原因并保留手牌选择。甩牌失败时弹窗说明已自动改出的单张。

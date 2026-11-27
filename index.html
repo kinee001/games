@@ -557,6 +557,31 @@ body.play-landscape:not(.empty-hand) .hand-section { grid-template-columns:minma
 body.play-landscape[data-phase=play] .actions [data-do=clear] { display:inline-flex; }
 body.play-landscape .bid-picker { left:50%; right:auto; transform:translateX(-50%); }
 @media(max-width:360px){body.in-room .actions .primary,body.in-room .actions .secondary{padding:6px 11px;font-size:.75rem;}}
+
+/* Extend the table to the viewport edges; keep controls inside safe gutters. */
+body.in-room main { max-width:none; padding-left:0; padding-right:0; }
+body.in-room .scorebar,body.in-room .status-banner,body.in-room .table-footer { margin-left:max(8px,env(safe-area-inset-left)); margin-right:max(8px,env(safe-area-inset-right)); }
+body.in-room .table-shell { padding-left:max(8px,env(safe-area-inset-left)); padding-right:max(8px,env(safe-area-inset-right)); grid-template-rows:60px minmax(0,1fr); }
+body.in-room .avatar-wrap { display:flex; flex-direction:column; align-items:center; gap:5px; height:auto; width:44px; }
+body.in-room .avatar { width:44px; height:44px; flex:none; }
+body.in-room .seat.top { align-items:flex-start; }
+body.in-room .seat.top .avatar-wrap { width:34px; height:auto; gap:4px; }
+body.in-room .seat.top .avatar { width:34px; height:34px; }
+body.in-room .seat.top .seat-meta { padding-top:8px; }
+body.in-room .card-count { position:relative; right:auto; bottom:auto; flex:none; width:34px; height:19px; }
+body.in-room .card-count .mini-card-back { width:14px; height:18px; }
+body.in-room .card-count b { min-width:21px; height:18px; font-size:.8rem; }
+body.in-room .seat.top .card-count { right:auto; bottom:auto; width:32px; height:18px; }
+body.in-room .seat.top .card-count b { min-width:20px; height:18px; font-size:.75rem; }
+body.play-landscape .table-shell { grid-template-rows:48px minmax(0,1fr); }
+body.play-landscape .avatar-wrap { width:36px; height:auto; gap:4px; }
+body.play-landscape .avatar { width:36px; height:36px; }
+body.play-landscape .seat.top .avatar-wrap { width:28px; height:auto; gap:3px; }
+body.play-landscape .seat.top .avatar { width:28px; height:28px; }
+body.play-landscape .seat.top .seat-meta { padding-top:6px; }
+body.play-landscape .seat.top .card-count { width:28px; height:17px; }
+body.play-landscape .seat.top .card-count .mini-card-back { width:12px; height:16px; }
+body.play-landscape .seat.top .card-count b { min-width:19px; height:16px; font-size:.7rem; }
 </style>
 </head>
 <body>

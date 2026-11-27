@@ -1,9 +1,11 @@
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 const html=await readFile('index.html','utf8');
+const assets={};for(const name of ['court-lake-v4.webp','players-v4.webp'])assets['/assets/'+name]={mime:'image/webp',data:(await readFile('assets/'+name)).toString('base64')};
+await writeFile('worker/assets.mjs','export const assets='+JSON.stringify(assets)+';\n');
 await writeFile('worker/page.mjs','export const html='+JSON.stringify(html)+';\n');
 await mkdir('dist/server',{recursive:true});await mkdir('dist/.openai',{recursive:true});
 const game=(await readFile('worker/game.mjs','utf8')).replace(/^export /gm,'');
 const worker=(await readFile('worker/index.mjs','utf8')).replace(/^import .*;\n/gm,'');
-await writeFile('dist/server/index.js','const html='+JSON.stringify(html)+';\n'+game+'\n'+worker);
+await writeFile('dist/server/index.js','const html='+JSON.stringify(html)+';\nconst assets='+JSON.stringify(assets)+';\n'+game+'\n'+worker);
 await writeFile('dist/.openai/hosting.json',await readFile('.openai/hosting.json'));
 console.log('Built Worker with embedded page and room engine.');

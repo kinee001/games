@@ -1,4 +1,5 @@
 import {html} from './page.mjs';
+import {assets} from './assets.mjs';
 import {makeRoom,apply,tickBots,view,migrate} from './game.mjs';
 const json=(data,status=200)=>Response.json(data,{status,headers:{'cache-control':'no-store','x-content-type-options':'nosniff'}});
 const error=(m,status=400)=>Object.assign(new Error(m),{status});
@@ -8,6 +9,7 @@ async function load(bucket,code){const object=await bucket.get('room/'+code);if(
 async function save(bucket,room,etag){room.version++;room.updated=Date.now();return bucket.put('room/'+room.code,JSON.stringify(room),{onlyIf:etag?{etagMatches:etag}:{etagDoesNotMatch:'*'},httpMetadata:{contentType:'application/json'}});}
 export default {async fetch(request,env){const u=new URL(request.url);try{
 if(u.pathname==='/'){if(request.method!=='GET')return json({error:'不支持此操作'},405);return new Response(html,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-cache','x-content-type-options':'nosniff','referrer-policy':'same-origin'}});}
+if(assets[u.pathname]&&['GET','HEAD'].includes(request.method)){const asset=assets[u.pathname];return new Response(request.method==='HEAD'?null:Uint8Array.from(atob(asset.data),c=>c.charCodeAt(0)),{headers:{'content-type':asset.mime,'cache-control':'public, max-age=31536000, immutable','x-content-type-options':'nosniff'}});}
 if(u.pathname==='/favicon.svg')return new Response('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#0b4e43"/><text x="32" y="46" text-anchor="middle" fill="#e8c477" font-size="49">♠</text></svg>',{headers:{'content-type':'image/svg+xml'}});
 if(!u.pathname.startsWith('/api/'))return new Response('Not found',{status:404});
 if(!env.BUCKET)throw error('房间存储尚未连接，请稍后重试',503);

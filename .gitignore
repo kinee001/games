@@ -4,3 +4,4 @@ node_modules/
 outputs/
 dist/
 worker/page.mjs
+worker/assets.mjs

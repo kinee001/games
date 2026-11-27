@@ -394,6 +394,15 @@ body.play-landscape .hand-title { font-size:.65rem; }
 @media(max-width:400px) { body.in-room .nav { gap:2px; } body.in-room .icon-button { width:32px; height:32px; } body.in-room .stat { padding:4px 7px; gap:7px; } body.in-room .stat .team-crest { width:25px; height:30px; font-size:1.15rem; } body.in-room .stat strong,body.in-room .stat .score { font-size:1.45rem; } body.in-room .stat .score-info>span { font-size:.7rem; } }
 @media(prefers-reduced-motion:reduce) { .mini-track i { transition:none; } }
 
+
+/* The ink of 2–A is normalized to the same 20-unit height, independent of fonts. */
+.playing-card .rank,.playing-card.joker .rank { position:absolute; left:4px; top:6px; width:22px; height:24px; min-height:24px; padding:0; margin:0; display:block; writing-mode:horizontal-tb; line-height:0; font-size:0; letter-spacing:0; }
+.playing-card .rank svg { display:block; width:22px; height:24px; fill:currentColor; overflow:visible; }
+.playing-card .suit { position:absolute; left:5px; top:30px; width:14px; height:14px; padding:0; margin:0; display:block; line-height:0; font-size:0; }
+.playing-card .big-suit { position:absolute; width:36%; max-width:24px; height:auto; aspect-ratio:22/24; right:5px; bottom:5px; padding:0; margin:0; display:block; line-height:0; font-size:0; text-shadow:none; }
+.playing-card .suit svg,.playing-card .big-suit svg { display:block; width:100%; height:100%; fill:currentColor; }
+body.in-room .hand.many .trump-mark { width:10px; height:10px; right:0; top:0; border:0; border-radius:0 3px 0 4px; padding:0; font-size:0; }
+
 </style>
 </head>
 <body>
@@ -416,6 +425,420 @@ body.play-landscape .hand-title { font-size:.65rem; }
 <dialog id="hudDialog"><div class="dialog-head"><h2 id="hudTitle">对局信息</h2><button class="text-btn" data-close="hudDialog" aria-label="关闭对局信息">×</button></div><div id="hudContent" class="hud-details"></div></dialog><dialog id="speedDialog"><div class="dialog-head"><h2>发牌速度</h2><button class="text-btn" data-close="speedDialog" aria-label="关闭发牌速度">×</button></div><p class="speed-note">房主调整，全桌同步。每次仍按座位逐张发牌，可在发牌中调整。</p><div id="speedChoices" class="speed-options"></div><p class="speed-note" id="speedNote"></p></dialog><dialog id="roomDialog"><div class="dialog-head"><h2>房间信息</h2><button class="text-btn" data-close="roomDialog" aria-label="关闭房间信息">×</button></div><div class="room-details" id="roomDetails"></div></dialog><dialog id="rulesDialog"><div class="dialog-head"><h2>这一桌，怎么玩</h2><button class="text-btn" data-close="rulesDialog" aria-label="关闭规则">×</button></div><div class="rule-content"><p>四人对坐，对家同队。一副 54 张，从打 2 开始。5、10、J、K 是必打级，任何升级都不能跨过。</p><h3>每局先投票，再逐张抢亮</h3><p>发牌前四人投票是否显示记牌器。四人都同意后，全桌才可使用记牌器；每人可以收起或展开面板。否则全桌关闭，本局中途不能更改。电脑默认赞成显示。</p><p>按座位轮流每次发一张，共发 48 张，每人 12 张。拿到当前级牌后立刻可以抢亮对应主花色，先亮先得，不反主。发完后四人确认；没人亮主则打无主。第一局亮主者坐庄，之后按结算换庄。</p><h3>六张明底，庄家换牌</h3><p>剩余六张牌先展示给全桌，等四个人都确认看清后，庄家取得这六张，再从 18 张里弃掉六张。弃牌中 5、10、K 的分数合计不得超过 30 分。原本公开的六张明底随时可查看，最终六张弃牌在结算时公开。</p><h3>出牌、跟牌和甩牌</h3><p>庄家先领出，按座位顺序跟牌。主牌包括大小王、全部级牌和主花色。大小为：大王、小王、主花色级牌、其他级牌、其余主花色 A 至 2。副级牌同大，先出者大。副牌按 A、K、Q、J、10…2 比大小。</p><p>领出时可选择一张或多张同一主副牌花色甩牌，例如同花色 A、K。其他任何玩家手中有同花色的牌能压过其中一张时，甩牌不成立，系统只出其中可被压过的最小牌，不另罚分。缺门可用主牌杀牌，不影响领出时的甩牌成立判断。</p><p>其他人必须跟相同张数，先跟足首出花色，不足再垫其他牌。全主牌可以杀副牌，混合垫牌不能赢；同花色多张按从小到大一一比较，需每张不小于当前赢家且至少一张更大才压过。赢墩者领出下一墩。</p><h3>计分、抠底和升级</h3><p>5 算 5 分，10、K 各算 10 分，整副牌共 100 分。闲家赢下的分牌计入得分；闲家赢最后一墩即抠底，最终弃牌分乘 2 加入闲家得分。</p><table><thead><tr><th>闲家最终得分</th><th>结算</th></tr></thead><tbody><tr><td>0 分</td><td>庄家方升 3 级</td></tr><tr><td>5–15 分</td><td>庄家方升 2 级</td></tr><tr><td>20–35 分</td><td>庄家方升 1 级</td></tr><tr><td>至少 40 分，未抠底</td><td>闲家平级上庄</td></tr><tr><td>至少 40 分，并抠底</td><td>闲家升 1 级并上庄，例如 2 到 3</td></tr></tbody></table><p>升级遇到未打的 5、10、J、K 时停在该级，不能跨过。守庄由庄家对家接庄；换庄由原庄家下一位接庄。双方独立记录级数，打过 A 后可以从 2 重开。</p><h3>主 J 抠底</h3><p>打 J 时，闲家赢最后一墩且赢墩牌包含主花色 J，庄家方退回 2。无主时的 J 不触发。</p><h3>投降需要队友同意</h3><p>一人发起投降后，仅其队友可以同意或拒绝。通过后立即结束本局，对方升 1 级；拒绝则继续打。电脑队友会同意投降。记牌器只统计公开打出的牌，不暴露手牌；未出牌包含各家手牌和最终弃牌。</p><p>房间 24 小时无活动后过期，使用原浏览器刷新可重连。清除浏览器数据会丢失座位身份。</p></div></dialog>
 <dialog id="surrenderDialog"><div class="dialog-head"><h2>申请投降</h2><button class="text-btn" data-close="surrenderDialog" aria-label="关闭投降申请">×</button></div><div class="rule-content"><p>申请需要你的队友同意。通过后本局立即结束，对方升 1 级；队友拒绝则继续打。</p><button class="primary" data-do="confirmSurrender">向队友发起申请</button></div></dialog><dialog id="lastDialog"><div class="dialog-head"><h2>上一墩</h2><button class="text-btn" data-close="lastDialog" aria-label="关闭上一墩">×</button></div><div id="lastContent"></div></dialog>
 <script>
+/* card glyphs begin */
+/*
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: DejaVu fonts
+Upstream-Author: Stepan Roh <src@users.sourceforge.net> (original author),
+                  see /usr/share/doc/fonts-dejavu-core/AUTHORS for full list
+Source: https://dejavu-fonts.github.io/
+
+Files: *
+Copyright: Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved. 
+ Bitstream Vera is a trademark of Bitstream, Inc.
+ DejaVu changes are in public domain.
+License: bitstream-vera
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of the fonts accompanying this license ("Fonts") and associated
+ documentation files (the "Font Software"), to reproduce and distribute the
+ Font Software, including without limitation the rights to use, copy, merge,
+ publish, distribute, and/or sell copies of the Font Software, and to permit
+ persons to whom the Font Software is furnished to do so, subject to the
+ following conditions:
+ .
+ The above copyright and trademark notices and this permission notice shall
+ be included in all copies of one or more of the Font Software typefaces.
+ .
+ The Font Software may be modified, altered, or added to, and in particular
+ the designs of glyphs or characters in the Fonts may be modified and
+ additional glyphs or characters may be added to the Fonts, only if the fonts
+ are renamed to names not containing either the words "Bitstream" or the word
+ "Vera".
+ .
+ This License becomes null and void to the extent applicable to Fonts or Font
+ Software that has been modified and is distributed under the "Bitstream
+ Vera" names.
+ .
+ The Font Software may be sold as part of a larger software package but no
+ copy of one or more of the Font Software typefaces may be sold by itself.
+ .
+ THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+ OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF COPYRIGHT, PATENT,
+ TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL BITSTREAM OR THE GNOME
+ FOUNDATION BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, INCLUDING
+ ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES,
+ WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF
+ THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE
+ FONT SOFTWARE.
+ .
+ Except as contained in this notice, the names of Gnome, the Gnome
+ Foundation, and Bitstream Inc., shall not be used in advertising or
+ otherwise to promote the sale, use or other dealings in this Font Software
+ without prior written authorization from the Gnome Foundation or Bitstream
+ Inc., respectively. For further information, contact: fonts at gnome dot
+ org.
+
+Files: debian/*
+Copyright: (C) 2005-2006 Peter Cernak <pce@users.sourceforge.net> 
+           (C) 2006-2011 Davide Viti <zinosat@tiscali.it>
+           (C) 2011-2013 Christian Perrier <bubulle@debian.org>
+           (C) 2013 Fabian Greffrath <fabian+debian@greffrath.com>
+License: GPL-2+
+ This program is free software; you can redistribute it
+ and/or modify it under the terms of the GNU General Public
+ License as published by the Free Software Foundation; either
+ version 2 of the License, or (at your option) any later
+ version.
+ .
+ This program is distributed in the hope that it will be
+ useful, but WITHOUT ANY WARRANTY; without even the implied
+ warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR
+ PURPOSE.  See the GNU General Public License for more
+ details.
+ .
+ You should have received a copy of the GNU General Public
+ License along with this package; if not, write to the Free
+ Software Foundation, Inc., 51 Franklin St, Fifth Floor,
+ Boston, MA  02110-1301 USA
+ .
+ On Debian systems, the full text of the GNU General Public
+ License version 2 can be found in the file
+ /usr/share/common-licenses/GPL-2'.
+
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: noto-cjk
+Upstream-Contact: https://github.com/notofonts/noto-cjk/issues
+Source: https://github.com/notofonts/noto-cjk
+Files-Excluded:
+ .gitattributes
+ .gitignore
+ Sans/Mono/NotoSansMonoCJKhk-Bold.otf
+ Sans/Mono/NotoSansMonoCJKhk-Regular.otf
+ Sans/Mono/NotoSansMonoCJKjp-Bold.otf
+ Sans/Mono/NotoSansMonoCJKjp-Regular.otf
+ Sans/Mono/NotoSansMonoCJKkr-Bold.otf
+ Sans/Mono/NotoSansMonoCJKkr-Regular.otf
+ Sans/Mono/NotoSansMonoCJKsc-Bold.otf
+ Sans/Mono/NotoSansMonoCJKsc-Regular.otf
+ Sans/Mono/NotoSansMonoCJKtc-Bold.otf
+ Sans/Mono/NotoSansMonoCJKtc-Regular.otf
+ Sans/OTF/Japanese/NotoSansCJKjp-Black.otf
+ Sans/OTF/Japanese/NotoSansCJKjp-Bold.otf
+ Sans/OTF/Japanese/NotoSansCJKjp-DemiLight.otf
+ Sans/OTF/Japanese/NotoSansCJKjp-Light.otf
+ Sans/OTF/Japanese/NotoSansCJKjp-Medium.otf
+ Sans/OTF/Japanese/NotoSansCJKjp-Regular.otf
+ Sans/OTF/Japanese/NotoSansCJKjp-Thin.otf
+ Sans/OTF/Korean/NotoSansCJKkr-Black.otf
+ Sans/OTF/Korean/NotoSansCJKkr-Bold.otf
+ Sans/OTF/Korean/NotoSansCJKkr-DemiLight.otf
+ Sans/OTF/Korean/NotoSansCJKkr-Light.otf
+ Sans/OTF/Korean/NotoSansCJKkr-Medium.otf
+ Sans/OTF/Korean/NotoSansCJKkr-Regular.otf
+ Sans/OTF/Korean/NotoSansCJKkr-Thin.otf
+ Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Black.otf
+ Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Bold.otf
+ Sans/OTF/SimplifiedChinese/NotoSansCJKsc-DemiLight.otf
+ Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Light.otf
+ Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Medium.otf
+ Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf
+ Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Thin.otf
+ Sans/OTF/TraditionalChinese/NotoSansCJKtc-Black.otf
+ Sans/OTF/TraditionalChinese/NotoSansCJKtc-Bold.otf
+ Sans/OTF/TraditionalChinese/NotoSansCJKtc-DemiLight.otf
+ Sans/OTF/TraditionalChinese/NotoSansCJKtc-Light.otf
+ Sans/OTF/TraditionalChinese/NotoSansCJKtc-Medium.otf
+ Sans/OTF/TraditionalChinese/NotoSansCJKtc-Regular.otf
+ Sans/OTF/TraditionalChinese/NotoSansCJKtc-Thin.otf
+ Sans/OTF/TraditionalChineseHK/NotoSansCJKhk-Black.otf
+ Sans/OTF/TraditionalChineseHK/NotoSansCJKhk-Bold.otf
+ Sans/OTF/TraditionalChineseHK/NotoSansCJKhk-DemiLight.otf
+ Sans/OTF/TraditionalChineseHK/NotoSansCJKhk-Light.otf
+ Sans/OTF/TraditionalChineseHK/NotoSansCJKhk-Medium.otf
+ Sans/OTF/TraditionalChineseHK/NotoSansCJKhk-Regular.otf
+ Sans/OTF/TraditionalChineseHK/NotoSansCJKhk-Thin.otf
+ Sans/SubsetOTF/HK/NotoSansHK-Black.otf
+ Sans/SubsetOTF/HK/NotoSansHK-Bold.otf
+ Sans/SubsetOTF/HK/NotoSansHK-DemiLight.otf
+ Sans/SubsetOTF/HK/NotoSansHK-Light.otf
+ Sans/SubsetOTF/HK/NotoSansHK-Medium.otf
+ Sans/SubsetOTF/HK/NotoSansHK-Regular.otf
+ Sans/SubsetOTF/HK/NotoSansHK-Thin.otf
+ Sans/SubsetOTF/JP/NotoSansJP-Black.otf
+ Sans/SubsetOTF/JP/NotoSansJP-Bold.otf
+ Sans/SubsetOTF/JP/NotoSansJP-DemiLight.otf
+ Sans/SubsetOTF/JP/NotoSansJP-Light.otf
+ Sans/SubsetOTF/JP/NotoSansJP-Medium.otf
+ Sans/SubsetOTF/JP/NotoSansJP-Regular.otf
+ Sans/SubsetOTF/JP/NotoSansJP-Thin.otf
+ Sans/SubsetOTF/KR/NotoSansKR-Black.otf
+ Sans/SubsetOTF/KR/NotoSansKR-Bold.otf
+ Sans/SubsetOTF/KR/NotoSansKR-DemiLight.otf
+ Sans/SubsetOTF/KR/NotoSansKR-Light.otf
+ Sans/SubsetOTF/KR/NotoSansKR-Medium.otf
+ Sans/SubsetOTF/KR/NotoSansKR-Regular.otf
+ Sans/SubsetOTF/KR/NotoSansKR-Thin.otf
+ Sans/SubsetOTF/SC/NotoSansSC-Black.otf
+ Sans/SubsetOTF/SC/NotoSansSC-Bold.otf
+ Sans/SubsetOTF/SC/NotoSansSC-DemiLight.otf
+ Sans/SubsetOTF/SC/NotoSansSC-Light.otf
+ Sans/SubsetOTF/SC/NotoSansSC-Medium.otf
+ Sans/SubsetOTF/SC/NotoSansSC-Regular.otf
+ Sans/SubsetOTF/SC/NotoSansSC-Thin.otf
+ Sans/SubsetOTF/TC/NotoSansTC-Black.otf
+ Sans/SubsetOTF/TC/NotoSansTC-Bold.otf
+ Sans/SubsetOTF/TC/NotoSansTC-DemiLight.otf
+ Sans/SubsetOTF/TC/NotoSansTC-Light.otf
+ Sans/SubsetOTF/TC/NotoSansTC-Medium.otf
+ Sans/SubsetOTF/TC/NotoSansTC-Regular.otf
+ Sans/SubsetOTF/TC/NotoSansTC-Thin.otf
+ Sans/SuperOTC/NotoSansCJK.ttc.zip
+ Sans/Variable/OTC/NotoSansCJK-VF.ttf.ttc
+ Sans/Variable/OTC/NotoSansMonoCJK-VF.ttf.ttc
+ Sans/Variable/OTF/Mono/NotoSansMonoCJKhk-VF.otf
+ Sans/Variable/OTF/Mono/NotoSansMonoCJKjp-VF.otf
+ Sans/Variable/OTF/Mono/NotoSansMonoCJKkr-VF.otf
+ Sans/Variable/OTF/Mono/NotoSansMonoCJKsc-VF.otf
+ Sans/Variable/OTF/Mono/NotoSansMonoCJKtc-VF.otf
+ Sans/Variable/OTF/NotoSansCJKhk-VF.otf
+ Sans/Variable/OTF/NotoSansCJKjp-VF.otf
+ Sans/Variable/OTF/NotoSansCJKkr-VF.otf
+ Sans/Variable/OTF/NotoSansCJKsc-VF.otf
+ Sans/Variable/OTF/NotoSansCJKtc-VF.otf
+ Sans/Variable/OTF/Subset/NotoSansHK-VF.otf
+ Sans/Variable/OTF/Subset/NotoSansJP-VF.otf
+ Sans/Variable/OTF/Subset/NotoSansKR-VF.otf
+ Sans/Variable/OTF/Subset/NotoSansSC-VF.otf
+ Sans/Variable/OTF/Subset/NotoSansTC-VF.otf
+ Sans/Variable/TTF/Mono/NotoSansMonoCJKhk-VF.ttf
+ Sans/Variable/TTF/Mono/NotoSansMonoCJKjp-VF.ttf
+ Sans/Variable/TTF/Mono/NotoSansMonoCJKkr-VF.ttf
+ Sans/Variable/TTF/Mono/NotoSansMonoCJKsc-VF.ttf
+ Sans/Variable/TTF/Mono/NotoSansMonoCJKtc-VF.ttf
+ Sans/Variable/TTF/NotoSansCJKhk-VF.ttf
+ Sans/Variable/TTF/NotoSansCJKjp-VF.ttf
+ Sans/Variable/TTF/NotoSansCJKkr-VF.ttf
+ Sans/Variable/TTF/NotoSansCJKsc-VF.ttf
+ Sans/Variable/TTF/NotoSansCJKtc-VF.ttf
+ Sans/Variable/TTF/Subset/NotoSansHK-VF.ttf
+ Sans/Variable/TTF/Subset/NotoSansJP-VF.ttf
+ Sans/Variable/TTF/Subset/NotoSansKR-VF.ttf
+ Sans/Variable/TTF/Subset/NotoSansSC-VF.ttf
+ Sans/Variable/TTF/Subset/NotoSansTC-VF.ttf
+ Serif/OTF/Japanese/NotoSerifCJKjp-Black.otf
+ Serif/OTF/Japanese/NotoSerifCJKjp-Bold.otf
+ Serif/OTF/Japanese/NotoSerifCJKjp-ExtraLight.otf
+ Serif/OTF/Japanese/NotoSerifCJKjp-Light.otf
+ Serif/OTF/Japanese/NotoSerifCJKjp-Medium.otf
+ Serif/OTF/Japanese/NotoSerifCJKjp-Regular.otf
+ Serif/OTF/Japanese/NotoSerifCJKjp-SemiBold.otf
+ Serif/OTF/Korean/NotoSerifCJKkr-Black.otf
+ Serif/OTF/Korean/NotoSerifCJKkr-Bold.otf
+ Serif/OTF/Korean/NotoSerifCJKkr-ExtraLight.otf
+ Serif/OTF/Korean/NotoSerifCJKkr-Light.otf
+ Serif/OTF/Korean/NotoSerifCJKkr-Medium.otf
+ Serif/OTF/Korean/NotoSerifCJKkr-Regular.otf
+ Serif/OTF/Korean/NotoSerifCJKkr-SemiBold.otf
+ Serif/OTF/SimplifiedChinese/NotoSerifCJKsc-Black.otf
+ Serif/OTF/SimplifiedChinese/NotoSerifCJKsc-Bold.otf
+ Serif/OTF/SimplifiedChinese/NotoSerifCJKsc-ExtraLight.otf
+ Serif/OTF/SimplifiedChinese/NotoSerifCJKsc-Light.otf
+ Serif/OTF/SimplifiedChinese/NotoSerifCJKsc-Medium.otf
+ Serif/OTF/SimplifiedChinese/NotoSerifCJKsc-Regular.otf
+ Serif/OTF/SimplifiedChinese/NotoSerifCJKsc-SemiBold.otf
+ Serif/OTF/TraditionalChinese/NotoSerifCJKtc-Black.otf
+ Serif/OTF/TraditionalChinese/NotoSerifCJKtc-Bold.otf
+ Serif/OTF/TraditionalChinese/NotoSerifCJKtc-ExtraLight.otf
+ Serif/OTF/TraditionalChinese/NotoSerifCJKtc-Light.otf
+ Serif/OTF/TraditionalChinese/NotoSerifCJKtc-Medium.otf
+ Serif/OTF/TraditionalChinese/NotoSerifCJKtc-Regular.otf
+ Serif/OTF/TraditionalChinese/NotoSerifCJKtc-SemiBold.otf
+ Serif/OTF/TraditionalChineseHK/NotoSerifCJKhk-Black.otf
+ Serif/OTF/TraditionalChineseHK/NotoSerifCJKhk-Bold.otf
+ Serif/OTF/TraditionalChineseHK/NotoSerifCJKhk-ExtraLight.otf
+ Serif/OTF/TraditionalChineseHK/NotoSerifCJKhk-Light.otf
+ Serif/OTF/TraditionalChineseHK/NotoSerifCJKhk-Medium.otf
+ Serif/OTF/TraditionalChineseHK/NotoSerifCJKhk-Regular.otf
+ Serif/OTF/TraditionalChineseHK/NotoSerifCJKhk-SemiBold.otf
+ Serif/SubsetOTF/HK/NotoSerifHK-Black.otf
+ Serif/SubsetOTF/HK/NotoSerifHK-Bold.otf
+ Serif/SubsetOTF/HK/NotoSerifHK-ExtraLight.otf
+ Serif/SubsetOTF/HK/NotoSerifHK-Light.otf
+ Serif/SubsetOTF/HK/NotoSerifHK-Medium.otf
+ Serif/SubsetOTF/HK/NotoSerifHK-Regular.otf
+ Serif/SubsetOTF/HK/NotoSerifHK-SemiBold.otf
+ Serif/SubsetOTF/JP/NotoSerifJP-Black.otf
+ Serif/SubsetOTF/JP/NotoSerifJP-Bold.otf
+ Serif/SubsetOTF/JP/NotoSerifJP-ExtraLight.otf
+ Serif/SubsetOTF/JP/NotoSerifJP-Light.otf
+ Serif/SubsetOTF/JP/NotoSerifJP-Medium.otf
+ Serif/SubsetOTF/JP/NotoSerifJP-Regular.otf
+ Serif/SubsetOTF/JP/NotoSerifJP-SemiBold.otf
+ Serif/SubsetOTF/KR/NotoSerifKR-Black.otf
+ Serif/SubsetOTF/KR/NotoSerifKR-Bold.otf
+ Serif/SubsetOTF/KR/NotoSerifKR-ExtraLight.otf
+ Serif/SubsetOTF/KR/NotoSerifKR-Light.otf
+ Serif/SubsetOTF/KR/NotoSerifKR-Medium.otf
+ Serif/SubsetOTF/KR/NotoSerifKR-Regular.otf
+ Serif/SubsetOTF/KR/NotoSerifKR-SemiBold.otf
+ Serif/SubsetOTF/SC/NotoSerifSC-Black.otf
+ Serif/SubsetOTF/SC/NotoSerifSC-Bold.otf
+ Serif/SubsetOTF/SC/NotoSerifSC-ExtraLight.otf
+ Serif/SubsetOTF/SC/NotoSerifSC-Light.otf
+ Serif/SubsetOTF/SC/NotoSerifSC-Medium.otf
+ Serif/SubsetOTF/SC/NotoSerifSC-Regular.otf
+ Serif/SubsetOTF/SC/NotoSerifSC-SemiBold.otf
+ Serif/SubsetOTF/TC/NotoSerifTC-Black.otf
+ Serif/SubsetOTF/TC/NotoSerifTC-Bold.otf
+ Serif/SubsetOTF/TC/NotoSerifTC-ExtraLight.otf
+ Serif/SubsetOTF/TC/NotoSerifTC-Light.otf
+ Serif/SubsetOTF/TC/NotoSerifTC-Medium.otf
+ Serif/SubsetOTF/TC/NotoSerifTC-Regular.otf
+ Serif/SubsetOTF/TC/NotoSerifTC-SemiBold.otf
+ Serif/Variable/OTC/NotoSerifCJK-VF.ttf.ttc
+ Serif/Variable/OTF/NotoSerifCJKhk-VF.otf
+ Serif/Variable/OTF/NotoSerifCJKjp-VF.otf
+ Serif/Variable/OTF/NotoSerifCJKkr-VF.otf
+ Serif/Variable/OTF/NotoSerifCJKsc-VF.otf
+ Serif/Variable/OTF/NotoSerifCJKtc-VF.otf
+ Serif/Variable/OTF/Subset/NotoSerifHK-VF.otf
+ Serif/Variable/OTF/Subset/NotoSerifJP-VF.otf
+ Serif/Variable/OTF/Subset/NotoSerifKR-VF.otf
+ Serif/Variable/OTF/Subset/NotoSerifSC-VF.otf
+ Serif/Variable/OTF/Subset/NotoSerifTC-VF.otf
+ Serif/Variable/TTF/NotoSerifCJKhk-VF.ttf
+ Serif/Variable/TTF/NotoSerifCJKjp-VF.ttf
+ Serif/Variable/TTF/NotoSerifCJKkr-VF.ttf
+ Serif/Variable/TTF/NotoSerifCJKsc-VF.ttf
+ Serif/Variable/TTF/NotoSerifCJKtc-VF.ttf
+ Serif/Variable/TTF/Subset/NotoSerifHK-VF.ttf
+ Serif/Variable/TTF/Subset/NotoSerifJP-VF.ttf
+ Serif/Variable/TTF/Subset/NotoSerifKR-VF.ttf
+ Serif/Variable/TTF/Subset/NotoSerifSC-VF.ttf
+ Serif/Variable/TTF/Subset/NotoSerifTC-VF.ttf
+
+Files: *
+Copyright: 2010-2012, Google Corporation
+License: SIL-1.1
+
+Files: debian/*
+Copyright: 2013, Vasudev Kamath <kamathvasudev@gmail.com>
+           2013-2015, Jonas Smedegaard <dr@jones.dk>
+           2015-2022, ChangZhuo Chen (陳昌倬) <czchen@debian.org>
+License: GPL-3+
+
+License: SIL-1.1
+ -----------------------------------------------------------
+ SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+ -----------------------------------------------------------
+ .
+ PREAMBLE
+ .
+ The goals of the Open Font License (OFL) are to stimulate worldwide
+ development of collaborative font projects, to support the font
+ creation efforts of academic and linguistic communities, and to provide
+ a free and open framework in which fonts may be shared and improved in
+ partnership with others.
+ .
+ The OFL allows the licensed fonts to be used, studied, modified and
+ redistributed freely as long as they are not sold by themselves. The
+ fonts, including any derivative works, can be bundled, embedded,
+ redistributed and/or sold with any software provided that any reserved
+ names are not used by derivative works. The fonts and derivatives,
+ however, cannot be released under any other type of license. The
+ requirement for fonts to remain under this license does not apply to
+ any document created using the fonts or their derivatives.
+ .
+ DEFINITIONS
+ .
+ "Font Software" refers to the set of files released by the Copyright
+ Holder(s) under this license and clearly marked as such. This may
+ include source files, build scripts and documentation.
+ .
+ "Reserved Font Name" refers to any names specified as such after the
+ copyright statement(s).
+ .
+ "Original Version" refers to the collection of Font Software components
+ as distributed by the Copyright Holder(s).
+ .
+ "Modified Version" refers to any derivative made by adding to,
+ deleting, or substituting -- in part or in whole -- any of the
+ components of the Original Version, by changing formats or by porting
+ the Font Software to a new environment.
+ .
+ "Author" refers to any designer, engineer, programmer, technical writer
+ or other person who contributed to the Font Software.
+ .
+ PERMISSION & CONDITIONS
+ .
+ Permission is hereby granted, free of charge, to any person obtaining a
+ copy of the Font Software, to use, study, copy, merge, embed, modify,
+ redistribute, and sell modified and unmodified copies of the Font
+ Software, subject to the following conditions:
+ .
+ 1) Neither the Font Software nor any of its individual components, in
+ Original or Modified Versions, may be sold by itself.
+ .
+ 2) Original or Modified Versions of the Font Software may be bundled,
+ redistributed and/or sold with any software, provided that each copy
+ contains the above copyright notice and this license. These can be
+ included either as stand-alone text files, human-readable headers or
+ in the appropriate machine-readable metadata fields within text or
+ binary files as long as those fields can be easily viewed by the user.
+ .
+ 3) No Modified Version of the Font Software may use the Reserved Font
+ Name(s) unless explicit written permission is granted by the
+ corresponding Copyright Holder. This restriction only applies to the
+ primary font name as presented to the users.
+ .
+ 4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+ Software shall not be used to promote, endorse or advertise any
+ Modified Version, except to acknowledge the contribution(s) of the
+ Copyright Holder(s) and the Author(s) or with their explicit written
+ permission.
+ .
+ 5) The Font Software, modified or unmodified, in part or in whole, must
+ be distributed entirely under this license, and must not be distributed
+ under any other license. The requirement for fonts to remain under this
+ license does not apply to any document created using the Font Software.
+ .
+ TERMINATION
+ .
+ This license becomes null and void if any of the above conditions are
+ not met.
+ .
+ DISCLAIMER
+ .
+ THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+ EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+ MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+ OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+ COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+ OTHER DEALINGS IN THE FONT SOFTWARE.
+
+License: GPL-3+
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
+ .
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
+ .
+ On Debian systems, the complete text of the GNU General
+ Public License version 3 can be found in "/usr/share/common-licenses/GPL-3".
+
+*/
+const cardGlyphs={"2":"<svg viewBox=\"0 0 22 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M531 283H1122V0H146V283L636 764Q702 830 733.5 893.0Q765 956 765 1024Q765 1129 701.5 1193.0Q638 1257 533 1257Q452 1257 355.5 1218.5Q259 1180 149 1104V1432Q266 1475 380.5 1497.5Q495 1520 605 1520Q846 1520 979.5 1402.0Q1113 1284 1113 1073Q1113 951 1056.5 845.5Q1000 740 818 563Z\" transform=\"matrix(0.013157895 0 0 -0.013157895 -0.921052632 21.000000000)\"/></svg>","3":"<svg viewBox=\"0 0 22 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M859 805Q994 766 1065.0 669.5Q1136 573 1136 424Q1136 202 983.0 86.5Q830 -29 536 -29Q433 -29 329.0 -10.5Q225 8 123 45V342Q220 288 316.0 260.5Q412 233 505 233Q643 233 716.0 286.0Q789 339 789 438Q789 540 714.0 592.5Q639 645 492 645H354V893H500Q630 893 694.0 938.5Q758 984 758 1077Q758 1163 696.0 1210.0Q634 1257 520 1257Q436 1257 351.0 1236.0Q266 1215 181 1174V1456Q284 1488 384.5 1504.0Q485 1520 582 1520Q844 1520 974.0 1424.5Q1104 1329 1104 1137Q1104 1006 1042.0 922.5Q980 839 859 805Z\" transform=\"matrix(0.012911556 0 0 -0.012911556 -0.588121369 20.625564881)\"/></svg>","4":"<svg viewBox=\"0 0 22 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M679 1176 299 551H679ZM621 1493H1006V551H1198V272H1006V0H679V272H83V602Z\" transform=\"matrix(0.013395847 0 0 -0.013395847 -0.111855325 21.000000000)\"/></svg>","5":"<svg viewBox=\"0 0 22 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M195 1493H1057V1210H472V979Q511 991 551.0 997.5Q591 1004 634 1004Q880 1004 1017.0 867.5Q1154 731 1154 487Q1154 245 1005.0 108.0Q856 -29 591 -29Q477 -29 365.0 -4.5Q253 20 142 70V373Q252 303 350.5 268.0Q449 233 536 233Q662 233 734.5 301.5Q807 370 807 487Q807 605 734.5 673.0Q662 741 536 741Q462 741 377.0 719.5Q292 698 195 653Z\" transform=\"matrix(0.013140604 0 0 -0.013140604 -0.865965834 20.618922470)\"/></svg>","6":"<svg viewBox=\"0 0 22 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M667 737Q576 737 530.5 671.5Q485 606 485 475Q485 344 530.5 278.5Q576 213 667 213Q759 213 804.5 278.5Q850 344 850 475Q850 606 804.5 671.5Q759 737 667 737ZM1095 1454V1178Q1010 1223 934.5 1244.5Q859 1266 787 1266Q632 1266 545.5 1170.5Q459 1075 445 887Q504 936 573.5 960.5Q643 985 724 985Q931 985 1057.5 851.0Q1184 717 1184 500Q1184 260 1042.5 115.5Q901 -29 663 -29Q401 -29 257.5 167.5Q114 364 114 725Q114 1095 282.0 1306.5Q450 1518 742 1518Q835 1518 922.5 1502.0Q1010 1486 1095 1454Z\" transform=\"matrix(0.012928248 0 0 -0.012928248 -0.473820297 20.625080802)\"/></svg>","7":"<svg viewBox=\"0 0 22 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M123 1493H1136V1276L612 0H274L770 1210H123Z\" transform=\"matrix(0.013395847 0 0 -0.013395847 -0.647689216 21.000000000)\"/></svg>","8":"<svg viewBox=\"0 0 22 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M642 668Q544 668 492.0 609.0Q440 550 440 440Q440 330 492.0 271.5Q544 213 642 213Q738 213 789.5 271.5Q841 330 841 440Q841 551 789.5 609.5Q738 668 642 668ZM389 795Q266 836 204.0 921.0Q142 1006 142 1133Q142 1322 269.0 1421.0Q396 1520 642 1520Q886 1520 1012.5 1421.5Q1139 1323 1139 1133Q1139 1006 1076.5 921.0Q1014 836 892 795Q1029 753 1098.5 658.5Q1168 564 1168 420Q1168 198 1035.5 84.5Q903 -29 642 -29Q380 -29 246.0 84.5Q112 198 112 420Q112 564 182.0 658.5Q252 753 389 795ZM470 1094Q470 1005 514.5 957.0Q559 909 642 909Q723 909 767.0 957.0Q811 1005 811 1094Q811 1183 767.0 1230.5Q723 1278 642 1278Q559 1278 514.5 1230.0Q470 1182 470 1094Z\" transform=\"matrix(0.012911556 0 0 -0.012911556 -0.446094254 20.625564881)\"/></svg>","9":"<svg viewBox=\"0 0 22 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M184 33V309Q267 266 342.5 244.5Q418 223 492 223Q647 223 733.5 318.5Q820 414 835 602Q774 552 704.5 527.0Q635 502 554 502Q348 502 221.5 635.5Q95 769 95 987Q95 1228 236.0 1373.0Q377 1518 614 1518Q877 1518 1021.0 1321.0Q1165 1124 1165 764Q1165 394 996.5 182.5Q828 -29 535 -29Q440 -29 353.5 -13.5Q267 2 184 33ZM612 752Q703 752 749.0 817.5Q795 883 795 1014Q795 1144 749.0 1210.0Q703 1276 612 1276Q521 1276 475.0 1210.0Q429 1144 429 1014Q429 883 475.0 817.5Q521 752 612 752Z\" transform=\"matrix(0.012928248 0 0 -0.012928248 -0.228183581 20.625080802)\"/></svg>","10":"<svg viewBox=\"0 0 22 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M216 266H522V1231L208 1159V1421L520 1493H850V266H1156V0H216ZM2130 748Q2130 1028 2082.5 1142.5Q2035 1257 1924 1257Q1812 1257 1764.5 1142.5Q1717 1028 1717 748Q1717 465 1764.5 349.0Q1812 233 1924 233Q2034 233 2082.0 349.0Q2130 465 2130 748ZM2476 745Q2476 374 2332.0 172.5Q2188 -29 1924 -29Q1658 -29 1514.0 172.5Q1370 374 1370 745Q1370 1117 1514.0 1318.5Q1658 1520 1924 1520Q2188 1520 2332.0 1318.5Q2476 1117 2476 745Z\" transform=\"matrix(0.008818342 0 0 -0.012911556 -0.834215168 20.625564881)\"/></svg>","J":"<svg viewBox=\"0 0 22 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M170 1493H517V145Q517 -134 380.5 -272.0Q244 -410 -32 -410H-103V-119H-49Q59 -119 114.5 -52.0Q170 15 170 145Z\" transform=\"matrix(0.010509721 0 0 -0.010509721 2.082501314 16.691014188)\"/></svg>","Q":"<svg viewBox=\"0 0 22 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M820 -27H793Q461 -27 276.5 177.0Q92 381 92 745Q92 1108 276.0 1314.0Q460 1520 783 1520Q1110 1520 1292.0 1316.0Q1474 1112 1474 745Q1474 493 1377.5 311.0Q1281 129 1099 37L1370 -299H1040ZM783 1241Q625 1241 537.5 1111.0Q450 981 450 745Q450 505 535.5 377.5Q621 250 783 250Q942 250 1029.5 380.0Q1117 510 1117 745Q1117 981 1029.5 1111.0Q942 1241 783 1241Z\" transform=\"matrix(0.010995052 0 0 -0.010995052 -0.011544805 17.712479384)\"/></svg>","K":"<svg viewBox=\"0 0 22 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M169 1493H516V948L1015 1493H1418L770 786L1484 0H1050L516 588V0H169Z\" transform=\"matrix(0.013395847 0 0 -0.013395847 -1.263898192 21.000000000)\"/></svg>","A":"<svg viewBox=\"0 0 22 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M985 272H443L357 0H9L507 1493H920L1418 0H1069ZM529 549H897L714 1143Z\" transform=\"matrix(0.012775018 0 0 -0.013395847 0.885024840 21.000000000)\"/></svg>","suit-S":"<svg viewBox=\"0 0 22 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M828 1492Q913 1325 1107 1049Q1320 771 1326 714Q1361 629 1361 549V509Q1361 342 1215 246Q1167 224 1110 224Q971 224 886 445H848V433Q848 150 922 0H729V6Q806 157 806 442L803 445H769L726 357Q650 224 536 224Q367 224 299 433L291 506V552Q291 735 459 938Q742 1324 823 1489L825 1492Z\" transform=\"matrix(0.013404826 0 0 -0.013404826 -2.900804290 21.000000000)\"/></svg>","suit-H":"<svg viewBox=\"0 0 22 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M497 1492Q680 1492 784 1257Q822 1164 824 1115H826Q858 1277 940 1384Q1038 1492 1159 1492Q1347 1492 1461 1268Q1490 1185 1490 1112Q1490 862 1302 635L826 0H821L315 689Q164 894 164 1112Q164 1323 343 1447Q418 1492 497 1492Z\" transform=\"matrix(0.013404826 0 0 -0.013404826 -1.198391421 21.000000000)\"/></svg>","suit-C":"<svg viewBox=\"0 0 22 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M827 1492Q1020 1492 1111 1265Q1122 1213 1125 1157Q1125 1040 1017 880L963 820H966Q1032 848 1108 848H1125Q1339 848 1426 646Q1446 580 1446 520Q1446 315 1258 211Q1222 199 1158 193Q940 193 850 467H847V458Q847 115 921 6V0H734L728 6Q805 134 805 467V470H802Q712 193 491 193Q320 193 228 394Q205 462 205 520Q205 753 427 836Q486 848 532 848H540Q617 848 688 820H690V823Q615 894 589 963Q535 1073 535 1154V1168Q535 1369 728 1473Q792 1492 827 1492Z\" transform=\"matrix(0.013404826 0 0 -0.013404826 -1.747989276 21.000000000)\"/></svg>","suit-D":"<svg viewBox=\"0 0 22 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M826 1492 1279 839Q1341 754 1341 741L826 0Q815 8 310 741Q310 755 410 893Z\" transform=\"matrix(0.013404826 0 0 -0.013404826 -3.155495979 21.000000000)\"/></svg>","suit-J":"<svg viewBox=\"0 0 22 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M78 748Q218 748 345 807Q465 863 569 977Q670 1088 722 1227Q773 1364 773 1525Q773 1368 824 1227Q872 1096 977 977Q1075 867 1202 807Q1328 748 1468 748Q1328 748 1202 689Q1075 629 977 519Q872 400 824 269Q773 128 773 -29Q773 132 722 269Q670 408 569 519Q465 633 345 689Q218 748 78 748Z\" transform=\"matrix(0.012870013 0 0 -0.012870013 -0.003861004 20.626769627)\"/></svg>","SJ":"<svg viewBox=\"0 0 22 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M438 836V61C438 41 430 34 408 34C386 33 312 33 246 36C265 3 287 -54 294 -88C391 -89 460 -85 507 -66C552 -46 569 -13 569 61V836ZM678 573C758 426 834 237 854 115L986 167C960 293 878 475 796 617ZM176 606C155 475 103 300 22 198C55 184 110 156 140 135C224 246 278 433 312 583Z\" transform=\"matrix(0.010820857 0 0 -0.010820857 0.761941155 10.046236111)\"/><path d=\"M46 72V-46H957V72H562V328H867V446H562V671H905V789H95V671H436V446H142V328H436V72Z\" transform=\"matrix(0.011976048 0 0 -0.011976048 0.449101796 21.449101796)\"/></svg>","BJ":"<svg viewBox=\"0 0 22 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M432 849C431 767 432 674 422 580H56V456H402C362 283 267 118 37 15C72 -11 108 -54 127 -86C340 16 448 172 503 340C581 145 697 -2 879 -86C898 -52 938 1 968 27C780 103 659 261 592 456H946V580H551C561 674 562 766 563 849Z\" transform=\"matrix(0.010695187 0 0 -0.010695187 0.604278075 10.080213904)\"/><path d=\"M46 72V-46H957V72H562V328H867V446H562V671H905V789H95V671H436V446H142V328H436V72Z\" transform=\"matrix(0.011976048 0 0 -0.011976048 0.449101796 21.449101796)\"/></svg>"};
+/* card glyphs end */
+
+
 const icons={recorder:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h3M14 12h3M7 16h3M14 16h3"/>',speed:'<circle cx="12" cy="13" r="8"/><path d="M9 2h6M12 5V2M12 13l3-4"/>',room:'<path d="M4 21V4h12v17M8 8h4M8 12h4M8 16h4M16 9h4v12M2 21h20"/>',sound:'<path d="M11 5 6 9H3v6h3l5 4V5ZM15 8c3 2 3 6 0 8M18 5c5 4 5 10 0 14"/>',mute:'<path d="M11 5 6 9H3v6h3l5 4V5ZM16 9l5 6M21 9l-5 6"/>',rules:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/>',landscape:'<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M5 10v4M18 10v4"/>',full:'<path d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5"/>',exit:'<path d="M3 8h5V3M21 8h-5V3M21 16h-5v5M3 16h5v5"/>'};
 const icon=name=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[name]+'</svg>';
 let landscapeMode=false,immersive=false,recorderExpanded=false;
@@ -430,7 +853,8 @@ const points=ids=>ids.reduce((n,id)=>n+({5:5,10:10,13:10}[cardData(id).r]||0),0)
 const isTrump=id=>{if(!state?.g)return false;const c=cardData(id);return c.s==='J'||c.r===state.g.level||c.s===state.g.trump;};
 const category=id=>isTrump(id)?'T':cardData(id).s;
 function setHTML(id,html){const el=$(id);if(el.dataset.markup!==html){el.innerHTML=html;el.dataset.markup=html;}}
-function cardHTML(id,clickable=false){const c=cardData(id),red=c.s==='H'||c.s==='D'||id==='BJ',joker=c.s==='J',label=joker?(id==='BJ'?'大王':'小王'):suitNames[c.s]+rank(c.r);return '<'+(clickable?'button type="button"':'div')+' class="playing-card '+(red?'red ':'')+(joker?'joker ':'')+'" '+(clickable?'data-card="'+id+'" aria-label="'+label+'" aria-pressed="false"':'role="img" aria-label="'+label+'"')+'><span class="rank">'+(joker?(id==='BJ'?'大王':'小王'):rank(c.r))+'</span><span class="suit">'+(joker?'':symbols[c.s])+'</span><span class="big-suit" aria-hidden="true">'+symbols[c.s]+'</span>'+(isTrump(id)?'<span class="trump-mark">主</span>':'')+'</'+(clickable?'button':'div')+'>';}
+function cardHTML(id,clickable=false){const c=cardData(id),red=c.s==='H'||c.s==='D'||id==='BJ',joker=c.s==='J',label=(joker?(id==='BJ'?'大王':'小王'):suitNames[c.s]+rank(c.r))+(isTrump(id)?'，主牌':'');return '<'+(clickable?'button type="button"':'div')+' class="playing-card '+(red?'red ':'')+(joker?'joker ':'')+'" '+(clickable?'data-card="'+id+'" aria-label="'+label+'" aria-pressed="false"':'role="img" aria-label="'+label+'"')+'><span class="rank" aria-hidden="true">'+cardGlyphs[joker?id:rank(c.r)]+'</span><span class="suit" aria-hidden="true">'+cardGlyphs['suit-'+c.s]+'</span><span class="big-suit" aria-hidden="true">'+cardGlyphs['suit-'+c.s]+'</span>'+(isTrump(id)?'<span class="trump-mark" aria-hidden="true">主</span>':'')+'</'+(clickable?'button':'div')+'>';}
+
 function toast(message){$('toast').textContent=message;$('toast').classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').classList.remove('show'),4000);}
 function identity(){let token=localStorage.getItem('sj-device');if(!token){token=[...crypto.getRandomValues(new Uint8Array(16))].map(n=>n.toString(16).padStart(2,'0')).join('');localStorage.setItem('sj-device',token);}return token;}
 async function request(path,body){const response=await fetch(path,{method:body?'POST':'GET',headers:{'Authorization':'Bearer '+identity(),'Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{}),signal:AbortSignal.timeout(12000)});let value;try{value=await response.json();}catch{throw new Error('服务器没有返回牌局，请稍后重试');}if(!response.ok)throw Object.assign(new Error(value.error||'网络繁忙，请重试'),{status:response.status});return value;}

@@ -18,8 +18,8 @@ if(u.pathname==='/api/create'&&request.method==='POST'){const nickname=name(body
 const match=u.pathname.match(/^\/api\/room\/(\d{6})$/);if(!match)throw error('接口不存在',404);const code=match[1];
 if(!['GET','POST'].includes(request.method))return json({error:'不支持此操作'},405);
 for(let attempt=0;attempt<5;attempt++){const {room,etag,migrated}=await load(env.BUCKET,code);let changed=migrated;
-if(request.method==='POST'){if(body.action==='join'){body.data={name:name(body.data?.name)};}else{view(room,token);const concurrent=['bid','voteRecorder','pass','confirmBottom','requestSurrender','answerSurrender','cancelSurrender'].includes(body.action)&&body.round===room.round;if(body.version!==room.version&&!concurrent)throw error('牌局已更新，请再操作一次',409);}apply(room,token,body.action,body.data);changed=true;}
-else{view(room,token);if(Date.now()-(room.botAt||0)>(room.phase==='dealing'?300:850)){const moved=tickBots(room);changed=moved||changed;if(moved)room.botAt=Date.now();}}
+if(request.method==='POST'){if(body.action==='join'){body.data={name:name(body.data?.name)};}else{view(room,token);const concurrent=['bid','voteRecorder','pass','confirmBottom','requestSurrender','answerSurrender','cancelSurrender','setDealSpeed'].includes(body.action)&&body.round===room.round;if(body.version!==room.version&&!concurrent)throw error('牌局已更新，请再操作一次',409);}apply(room,token,body.action,body.data);changed=true;}
+else{view(room,token);if(Date.now()-(room.botAt||0)>(room.phase==='dealing'?Math.max(100,Math.min(250,(room.dealIntervalMs||500)/2)):850)){const moved=tickBots(room);changed=moved||changed;if(moved)room.botAt=Date.now();}}
 if(!changed||await save(env.BUCKET,room,etag))return json(view(room,token));
 }
 throw error('牌桌正在同步，请再试一次',409);

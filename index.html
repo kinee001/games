@@ -548,6 +548,15 @@ body.play-landscape .bid-picker { left:auto; right:12px; transform:none; bottom:
 .recorder-setting-choices button { flex:1; min-width:0; min-height:36px; padding:6px 12px; font-size:.875rem; border:1px solid #b3cfc36e; border-radius:8px; color:#e8eee0; background:#366078; }
 .recorder-setting-choices button[aria-pressed=true] { color:#644b23; border-color:#f6d99a; background:#f0cd84; }
 .recorder-setting-note { color:#c3d9d4; font-size:.8rem; line-height:1.6; margin:7px 0; }
+
+/* Reserve one control row above the hand, even while it has no buttons. */
+body.in-room:not(.empty-hand) .hand-section { display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:42px auto; grid-template-areas:'actions' 'cards'; gap:0; padding:0 8px 7px; }
+body.in-room .hand-section .actions { flex-direction:row; flex-wrap:nowrap; justify-content:center; align-items:center; gap:8px; margin:0; min-width:0; width:100%; min-height:0; max-width:none; padding:0; }
+body.in-room .hand-section .actions button { white-space:nowrap; flex-shrink:1; }
+body.play-landscape:not(.empty-hand) .hand-section { grid-template-columns:minmax(0,1fr); grid-template-rows:34px auto; grid-template-areas:'actions' 'cards'; padding:0 12px 6px; }
+body.play-landscape[data-phase=play] .actions [data-do=clear] { display:inline-flex; }
+body.play-landscape .bid-picker { left:50%; right:auto; transform:translateX(-50%); }
+@media(max-width:360px){body.in-room .actions .primary,body.in-room .actions .secondary{padding:6px 11px;font-size:.75rem;}}
 </style>
 </head>
 <body>

@@ -1,10 +1,10 @@
 import {html} from './page.mjs';
-import {makeRoom,apply,tickBots,view} from './game.mjs';
+import {makeRoom,apply,tickBots,view,migrate} from './game.mjs';
 const json=(data,status=200)=>Response.json(data,{status,headers:{'cache-control':'no-store','x-content-type-options':'nosniff'}});
 const error=(m,status=400)=>Object.assign(new Error(m),{status});
 const validToken=t=>typeof t==='string'&&/^[a-f0-9]{32}$/.test(t);
 const name=n=>{if(typeof n!=='string'||!n.trim()||[...n.trim()].length>12||/[\x00-\x1f<>]/.test(n))throw error('昵称请使用 1–12 个文字，避免特殊符号');return n.trim();};
-async function load(bucket,code){const object=await bucket.get('room/'+code);if(!object)throw error('没有找到这个房间，请检查房间码',404);const room=await object.json();if(Date.now()-room.updated>86400000)throw error('房间已超过 24 小时未活动，请重新开房',410);return {room,etag:object.etag};}
+async function load(bucket,code){const object=await bucket.get('room/'+code);if(!object)throw error('没有找到这个房间，请检查房间码',404);const room=await object.json();if(Date.now()-room.updated>86400000)throw error('房间已超过 24 小时未活动，请重新开房',410);const migrated=migrate(room);return {room,etag:object.etag,migrated};}
 async function save(bucket,room,etag){room.version++;room.updated=Date.now();return bucket.put('room/'+room.code,JSON.stringify(room),{onlyIf:etag?{etagMatches:etag}:{etagDoesNotMatch:'*'},httpMetadata:{contentType:'application/json'}});}
 export default {async fetch(request,env){const u=new URL(request.url);try{
 if(u.pathname==='/'){if(request.method!=='GET')return json({error:'不支持此操作'},405);return new Response(html,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-cache','x-content-type-options':'nosniff','referrer-policy':'same-origin'}});}
@@ -17,9 +17,9 @@ let body={};if(request.method==='POST'){if(Number(request.headers.get('content-l
 if(u.pathname==='/api/create'&&request.method==='POST'){const nickname=name(body.name);for(let i=0;i<5;i++){const a=new Uint32Array(1);crypto.getRandomValues(a);const code=(a[0]%900000+100000).toString();const room=makeRoom(code,token,nickname);if(await save(env.BUCKET,room))return json(view(room,token));}throw error('暂时无法创建房间，请重试',503);}
 const match=u.pathname.match(/^\/api\/room\/(\d{6})$/);if(!match)throw error('接口不存在',404);const code=match[1];
 if(!['GET','POST'].includes(request.method))return json({error:'不支持此操作'},405);
-for(let attempt=0;attempt<5;attempt++){const {room,etag}=await load(env.BUCKET,code);let changed=false;
-if(request.method==='POST'){if(body.action==='join'){body.data={name:name(body.data?.name)};}else{view(room,token);if(body.version!==room.version)throw error('牌局已更新，请再操作一次',409);}apply(room,token,body.action,body.data);changed=true;}
-else{view(room,token);if(Date.now()-(room.botAt||0)>850){changed=tickBots(room);if(changed)room.botAt=Date.now();}}
+for(let attempt=0;attempt<5;attempt++){const {room,etag,migrated}=await load(env.BUCKET,code);let changed=migrated;
+if(request.method==='POST'){if(body.action==='join'){body.data={name:name(body.data?.name)};}else{view(room,token);const concurrent=['bid','voteRecorder','pass','confirmBottom','requestSurrender','answerSurrender','cancelSurrender'].includes(body.action)&&body.round===room.round;if(body.version!==room.version&&!concurrent)throw error('牌局已更新，请再操作一次',409);}apply(room,token,body.action,body.data);changed=true;}
+else{view(room,token);if(Date.now()-(room.botAt||0)>(room.phase==='dealing'?300:850)){const moved=tickBots(room);changed=moved||changed;if(moved)room.botAt=Date.now();}}
 if(!changed||await save(env.BUCKET,room,etag))return json(view(room,token));
 }
 throw error('牌桌正在同步，请再试一次',409);

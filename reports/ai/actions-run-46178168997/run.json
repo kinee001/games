@@ -1,0 +1,14 @@
+{
+  "runId": 46178168997,
+  "runUrl": "https://github.com/kinee001/games/actions/runs/46178168997",
+  "commit": "bdb36217de749ed26a5abe046780011b530fb264",
+  "conclusion": "success",
+  "jobId": 141081508042,
+  "artifactId": 15276885614,
+  "artifactDigest": "sha256:d1a6fec81ef78027bccd36b017e1008582e8772632d32b783479ad358347771f",
+  "runner": "ubuntu-latest standard public runner",
+  "node": "22",
+  "trainingMinutesLimit": 1,
+  "autoPromotion": false,
+  "autoDeployment": false
+}

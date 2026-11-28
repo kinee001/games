@@ -18,7 +18,7 @@ export function searchCandidates(info,ranked,belief,config,{started=performance.
   }
   if(round.length!==roots.length){stats.cutoff=true;break;}for(let i=0;i<round.length;i++)totals[i]+=round[i];stats.completeRounds++;stats.worlds++;
  }
- if(!stats.completeRounds)return roots[0].cards;
+ if(!stats.completeRounds){stats.budgetFallback=true;return roots[0].cards;}
  let best=0,value=-Infinity;for(let i=0;i<roots.length;i++){const next=totals[i]/stats.completeRounds*60+roots[i].score*.16;if(next>value){value=next;best=i;}}
  return roots[best].cards;
 }

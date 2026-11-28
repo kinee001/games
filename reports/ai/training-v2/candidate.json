@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "source": "synthetic-self-play-evolution",
+  "seed": 20261128,
+  "trainingSeedRange": [
+    100,
+    253
+  ],
+  "validationSeedRange": [
+    20000,
+    20153
+  ],
+  "heldoutSeedsUsed": false,
+  "weights": {
+    "control": 2.13761252257051,
+    "points": 0.42093070975599656,
+    "void": 1.124091846140625,
+    "bottom": 2.7996138891419267,
+    "partner": 0.7244343606768182,
+    "draw": 0.4695259752274066,
+    "discardPoints": 1.3879369661185121,
+    "risk": 1.943260324473,
+    "hook": 2.0715760484975254
+  },
+  "generationsCompleted": 4,
+  "candidatesEvaluated": 24,
+  "elapsedMs": 10746.237819,
+  "budgetMinutes": 2,
+  "stoppedByBudget": false,
+  "fitness": 0.5454166666666665,
+  "games": 1216
+}

@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {createHash} from 'node:crypto';
 import {makeRoom,apply,deal,makeBotObservation,category,strength,winning,points,view,botMove} from '../worker/game.mjs';
-import {deck,dunRank} from '../worker/rules.mjs';import {chooseBotPlay,chooseBotDiscard} from '../worker/strategy.mjs';import {buildBelief} from '../worker/strategy-belief.mjs';import {legalMoves,isLegalMove,advanceSimulation,observationSeed} from '../worker/strategy-common.mjs';import {searchCandidates} from '../worker/strategy-search.mjs';import {botConfig} from '../worker/strategy-weights.mjs';import {simulateGame,fixtureDeck} from '../scripts/simulate.mjs';
+import {deck,dunRank} from '../worker/rules.mjs';import {chooseBotBid,chooseBotPlay,chooseBotDiscard} from '../worker/strategy.mjs';import {buildBelief} from '../worker/strategy-belief.mjs';import {legalMoves,isLegalMove,advanceSimulation,observationSeed} from '../worker/strategy-common.mjs';import {searchCandidates} from '../worker/strategy-search.mjs';import {botConfig} from '../worker/strategy-weights.mjs';import {simulateGame,fixtureDeck} from '../scripts/simulate.mjs';
 const tokens=['a','b','c','d'].map(c=>c.repeat(32)),quad=r=>['S','H','C','D'].map(s=>s+r),rules={category,strength,winning};
 function room(){const r=makeRoom('123456',tokens[0],'甲');for(let i=1;i<4;i++)apply(r,tokens[i],'join',{name:'玩家'+i});r.round=2;deal(r);r.phase='play';Object.assign(r.g,{level:2,trump:'H',dealt:48,hands:[0,1,2,3].map(s=>fixtureDeck(91).slice(s*12,s*12+12)),bottom:fixtureDeck(91).slice(48),publicDiscard:fixtureDeck(91).slice(48),played:[],publicHistory:[],trick:[],turn:0});return r;}
 test('the complete legacy strategy is retained byte-for-byte',()=>{const hash=createHash('sha256').update(readFileSync(new URL('../worker/strategy-legacy.mjs',import.meta.url))).digest('hex');assert.equal(hash,'58b4ce644978f04f107684b00b3b5700152a4bc1eda056d281eec67470cdc4e2');});
@@ -25,4 +25,20 @@ test('endgame search sacrifices the current lead to preserve the independent bot
 test('a legacy-vs-legacy control is exactly balanced after swapping team labels',()=>{
  const rows=[0,1].map(advancedTeam=>simulateGame({seed:802,dealer:1,advancedTeam,advanced:'legacy',opponent:'legacy'}));
  assert.equal(rows.filter(r=>r.win).length,1);assert.equal(rows[0].score,rows[1].score);
+});
+
+test('a scaled bid weight cannot bias suit comparisons toward the first suit',()=>{
+ const hand=['S2','S14','S13','S3','H2','H14','H13','H12','H3','D3','C3','D4'];
+ assert.equal(chooseBotBid(hand,2,{weights:{control:2.5}}).suit,'H');
+ assert.equal(chooseBotBid(hand,2,{weights:{control:.3}}).suit,'H');
+});
+test('parameter promotion rejects a stale policy, wrong baseline and a tactical regression',async()=>{
+ const {validatePromotion}=await import('../scripts/promote-bot-champion.mjs'),{BOT_WEIGHTS}=await import('../worker/strategy-weights.mjs');
+ const hash=weights=>createHash('sha256').update(JSON.stringify(weights)).digest('hex'),report={sourceHash:'frozen',weightsHash:hash(BOT_WEIGHTS),testedWeights:BOT_WEIGHTS,startSeed:900,protocol:'paired',difficulty:'expert',opponent:'legacy',fixedTrump:null,summary:{games:128,illegal:0,failedThrows:0,winRate:.6,decisionMs:{p95:2}}},candidate={weights:BOT_WEIGHTS};
+ assert.deepEqual(validatePromotion(candidate,report,report,{sourceHash:'frozen'}),BOT_WEIGHTS);
+ assert.throws(()=>validatePromotion(candidate,report,report,{sourceHash:'changed'}),/code changed/);
+ assert.throws(()=>validatePromotion(candidate,report,{...report,weightsHash:'wrong'},{sourceHash:'frozen'}),/Baseline/);
+ assert.throws(()=>validatePromotion(candidate,{...report,summary:{...report.summary,winRate:.52}},report,{sourceHash:'frozen'}),/promotion gate/);
+ const bad={...BOT_WEIGHTS,points:.25,control:3,bottom:3},badReport={...report,testedWeights:bad,weightsHash:hash(bad)};
+ assert.throws(()=>validatePromotion({weights:bad},badReport,report,{sourceHash:'frozen'}),/tactical/);
 });

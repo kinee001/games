@@ -6,7 +6,7 @@ import {botConfig,BOT_WEIGHTS} from './strategy-weights.mjs';
 export function chooseBotBid(hand,level,{weights=BOT_WEIGHTS}={}){weights={...BOT_WEIGHTS,...weights};
  let best=null;for(const suit of SUITS){if(!hand.includes(suit+level))continue;const g={level,trump:suit},cards=hand.filter(id=>card(id).s===suit),trumps=hand.filter(id=>category(id,g)==='T'),high=cards.reduce((n,id)=>n+({14:3,13:1.6,12:.7}[card(id).r]||0),0),score=cards.length*4+high*1.8+trumps.filter(id=>card(id).s==='J').length*3+hand.filter(id=>card(id).r===level).length*1.3;
   const ready=hand.length>=12?(cards.length>=4||(cards.length>=3&&(high>=.7||trumps.length>=5))||(cards.length>=2&&high>=1.5)||trumps.filter(id=>card(id).s==='J').length===2||hand.filter(id=>card(id).r===level).length>=3):((hand.length>=5&&cards.length>=3&&(high>=1.5||trumps.some(id=>card(id).s==='J')||cards.length>=4||hand.filter(id=>card(id).r===level).length>=2))||(hand.length>=4&&cards.length>=3&&high>=3));
-  if(ready&&(!best||score>best.score))best={suit,score:score*weights.control};
+  if(ready&&(!best||score*weights.control>best.score))best={suit,score:score*weights.control};
  }return best;
 }
 export function chooseBotDiscard(hand,g,rules,{weights=BOT_WEIGHTS,diagnostics}={}){weights={...BOT_WEIGHTS,...weights};

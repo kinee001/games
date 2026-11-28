@@ -42,8 +42,9 @@ jobs:
         run: node scripts/select-bot-champion.mjs --training reports/ai/actions-candidate --seeds 8 --out reports/ai/actions-selected.json
       - name: Independent candidate and current-champion comparison
         run: |
-          node scripts/evaluate-bots.mjs --weights reports/ai/actions-selected.json --seeds 32 --rotate-seats --start 1100000 --minutes 2 --out reports/ai/actions-candidate-test.json
-          node scripts/evaluate-bots.mjs --seeds 32 --rotate-seats --start 1100000 --minutes 2 --out reports/ai/actions-current-test.json
+          AI_TEST_START=$((20000000 + GITHUB_RUN_ID % 1000000000))
+          node scripts/evaluate-bots.mjs --weights reports/ai/actions-selected.json --seeds 32 --rotate-seats --start "$AI_TEST_START" --minutes 2 --out reports/ai/actions-candidate-test.json
+          node scripts/evaluate-bots.mjs --seeds 32 --rotate-seats --start "$AI_TEST_START" --minutes 2 --out reports/ai/actions-current-test.json
       - name: Describe artifacts
         run: echo 'Training is synthetic and does not modify the live policy. Compare both test reports before local promotion.' >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4

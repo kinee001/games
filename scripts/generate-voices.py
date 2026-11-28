@@ -1,15 +1,15 @@
 """Generate original preset dialogue and card calls. Requires edge-tts, ffmpeg and network access.
 All clips are checked in so normal builds and gameplay are self-contained.
 """
-import asyncio,json,os,subprocess
+import asyncio,json,os,subprocess,sys
 from pathlib import Path
 import edge_tts
 import edge_tts.communicate as communicate
 communicate._SSL_CTX.load_default_certs()
 async def main():
     semaphore=asyncio.Semaphore(3)
-    calls=json.loads(Path('shared/table-audio.json').read_text())
-    phrases=json.loads(Path('shared/table-messages.json').read_text())['voice']
+    only=set(sys.argv[1:]);calls=[item for item in json.loads(Path('shared/table-audio.json').read_text()) if not only or 'call-'+item['id'] in only]
+    phrases=[item for item in json.loads(Path('shared/table-messages.json').read_text())['voice'] if not only or 'voice-'+item['id'] in only]
     async def one(item,kind):
         key=item['id'];target=Path('assets/audio')/f'{kind}-{key}-v1.mp3';raw=Path('/tmp')/f'shengji-{kind}-{key}.mp3'
         voice='zh-CN-YunxiNeural' if kind=='call' else 'zh-CN-XiaoxiaoNeural'

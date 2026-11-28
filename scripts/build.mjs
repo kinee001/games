@@ -1,12 +1,15 @@
+import {createHash} from 'node:crypto';
 import {readFile,writeFile,mkdir,readdir} from 'node:fs/promises';
-const html=await readFile('index.html','utf8');
+let html=await readFile('index.html','utf8');
 const catalog=JSON.parse(await readFile('shared/table-messages.json','utf8'));
 const calls=JSON.parse(await readFile('shared/table-audio.json','utf8'));
 const assets={};
 for(const name of ['court-lake-v4.webp','players-v4.webp'])assets['/assets/'+name]={mime:'image/webp',data:(await readFile('assets/'+name)).toString('base64')};
 for(const name of await readdir('assets/audio'))if(name.endsWith('.mp3'))assets['/assets/audio/'+name]={mime:'audio/mpeg',data:(await readFile('assets/audio/'+name)).toString('base64')};
 const extras=(await readFile('client/table-extras.js','utf8')).replace('/* message catalog */ null',JSON.stringify(catalog)).replace('/* audio catalog */ []',JSON.stringify(calls));
-assets['/assets/table-extras-v2.js']={mime:'text/javascript; charset=utf-8',data:Buffer.from(extras).toString('base64')};
+const extrasPath='/assets/table-extras-'+createHash('sha256').update(extras).digest('hex').slice(0,12)+'.js';
+html=html.replace('/assets/table-extras.js',extrasPath);
+assets[extrasPath]={mime:'text/javascript; charset=utf-8',data:Buffer.from(extras).toString('base64')};
 await writeFile('worker/assets.mjs','export const assets='+JSON.stringify(assets)+';\n');
 await writeFile('worker/page.mjs','export const html='+JSON.stringify(html)+';\n');
 await mkdir('dist/server',{recursive:true});await mkdir('dist/.openai',{recursive:true});

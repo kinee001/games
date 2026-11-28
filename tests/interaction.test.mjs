@@ -30,7 +30,7 @@ test('music and interaction assets are self-hosted and audio supports byte range
  const part=await worker.fetch(new Request(path,{headers:{range:'bytes=0-1023'}}),{});assert.equal(part.status,206);assert.match(part.headers.get('content-range'),/^bytes 0-1023\//);assert.equal((await part.arrayBuffer()).byteLength,1024);
  const tail=await worker.fetch(new Request(path,{headers:{range:'bytes=-10'}}),{});assert.equal(tail.status,206);assert.equal((await tail.arrayBuffer()).byteLength,10);
  assert.equal((await worker.fetch(new Request(path,{headers:{range:'bytes=999999999-'}}),{})).status,416);
- const script=await worker.fetch(new Request('https://game.test/assets/table-extras-v2.js'),{});assert.equal(script.status,200);const source=await script.text();assert.ok(!source.includes('/* message catalog */ null'));for(const item of catalog.voice)assert.ok(source.includes(item.text));
+ const page=await (await worker.fetch(new Request('https://game.test/'),{})).text(),scriptPath=page.match(/<script src="([^"]+)"/)[1];assert.match(scriptPath,/^\/assets\/table-extras-[a-f0-9]{12}\.js$/);const script=await worker.fetch(new Request('https://game.test'+scriptPath),{});assert.equal(script.status,200);const source=await script.text();assert.ok(!source.includes('/* message catalog */ null'));for(const item of catalog.voice)assert.ok(source.includes(item.text));
 });
 
 test('every dialogue and game announcement has a self-hosted audio clip',async()=>{

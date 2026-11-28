@@ -1,0 +1,4 @@
+好牌逢知己 / Table theme v1
+Original synthesized music created for 升级小馆.
+Composition and synthesis source: scripts/generate-music.py
+No third-party music, samples or sound recordings used.

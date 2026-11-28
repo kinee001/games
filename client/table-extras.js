@@ -73,8 +73,9 @@
       for(let i=0;i<plays.length;i++){
         const play=plays[i],id=prefix+play.seat+':'+play.cards.join(','),count=play.cards.length;
         if(automatic){announced.add(id);continue;}
-        let key=count>=6?'throw-huge':count>=4?'throw-big':count>1?'throw':'rank-'+(play.cards[0]==='BJ'||play.cards[0]==='SJ'?play.cards[0]:Number(play.cards[0].slice(1)));
-        if(count>1&&count<4&&i>0&&cat(plays[0].cards[0])!=='T'&&play.cards.every(card=>cat(card)==='T')){const earlier=plays.slice(1,i).filter(p=>p.cards.every(card=>cat(card)==='T')),high=Math.max(...play.cards.map(strength)),previousHigh=earlier.length?Math.max(...earlier.flatMap(p=>p.cards.map(strength))):-Infinity;if(high>previousHigh)key=earlier.length?'overcut':'cut';}
+        let key=i>0&&count>1?'follow':count>=6?'throw-huge':count>=4?'throw-big':count>1?'throw':'rank-'+(play.cards[0]==='BJ'||play.cards[0]==='SJ'?play.cards[0]:Number(play.cards[0].slice(1)));
+        const dun=cards=>cards.length===4&&cards.every(card=>card!=='BJ'&&card!=='SJ'&&Number(card.slice(1))===Number(cards[0].slice(1)));if(dun(play.cards)){const earlier=plays.slice(0,i).filter(p=>dun(p.cards)),top=earlier.length?Math.max(...earlier.map(p=>Number(p.cards[0].slice(1)))):0;key=i>0&&dun(plays[0].cards)&&Number(play.cards[0].slice(1))>top?'dun-higher':'dun';}
+        if(count>1&&i>0&&!dun(plays[0].cards)&&cat(plays[0].cards[0])!=='T'&&play.cards.every(card=>cat(card)==='T')){const earlier=plays.slice(1,i).filter(p=>p.cards.every(card=>cat(card)==='T')),high=Math.max(...play.cards.map(strength)),previousHigh=earlier.length?Math.max(...earlier.flatMap(p=>p.cards.map(strength))):-Infinity;if(high>previousHigh)key=earlier.length?'overcut':'cut';}
         say(id,key);
       }
       if(g.bidder!==null&&['dealing','bid'].includes(next.phase)&&g.trump&&g.trump!=='N')say(next.round+':bid','bid-'+g.trump);

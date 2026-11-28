@@ -1,0 +1,118 @@
+[
+  {
+    "id": "rank-2",
+    "text": "二！"
+  },
+  {
+    "id": "rank-3",
+    "text": "三！"
+  },
+  {
+    "id": "rank-4",
+    "text": "四！"
+  },
+  {
+    "id": "rank-5",
+    "text": "五！"
+  },
+  {
+    "id": "rank-6",
+    "text": "六！"
+  },
+  {
+    "id": "rank-7",
+    "text": "七！"
+  },
+  {
+    "id": "rank-8",
+    "text": "八！"
+  },
+  {
+    "id": "rank-9",
+    "text": "九！"
+  },
+  {
+    "id": "rank-10",
+    "text": "十！"
+  },
+  {
+    "id": "rank-11",
+    "text": "勾！"
+  },
+  {
+    "id": "rank-12",
+    "text": "圈！"
+  },
+  {
+    "id": "rank-13",
+    "text": "K！"
+  },
+  {
+    "id": "rank-14",
+    "text": "A！"
+  },
+  {
+    "id": "rank-SJ",
+    "text": "小王！"
+  },
+  {
+    "id": "rank-BJ",
+    "text": "大王！"
+  },
+  {
+    "id": "throw",
+    "text": "甩牌！"
+  },
+  {
+    "id": "throw-big",
+    "text": "龙卷风甩牌！"
+  },
+  {
+    "id": "throw-huge",
+    "text": "一手清场，漂亮！"
+  },
+  {
+    "id": "cut",
+    "text": "主牌，杀！"
+  },
+  {
+    "id": "overcut",
+    "text": "更大的主，压上！"
+  },
+  {
+    "id": "points",
+    "text": "这一手，漂亮！"
+  },
+  {
+    "id": "points-big",
+    "text": "这波赚大啦！"
+  },
+  {
+    "id": "last",
+    "text": "最后四张，亮牌！"
+  },
+  {
+    "id": "result",
+    "text": "好牌，下局再战！"
+  },
+  {
+    "id": "failed",
+    "text": "甩牌没成！"
+  },
+  {
+    "id": "bid-S",
+    "text": "黑桃主！"
+  },
+  {
+    "id": "bid-H",
+    "text": "红桃主！"
+  },
+  {
+    "id": "bid-C",
+    "text": "梅花主！"
+  },
+  {
+    "id": "bid-D",
+    "text": "方块主！"
+  }
+]

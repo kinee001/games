@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {chooseBotBid,chooseBotDiscard,chooseBotPlay} from '../worker/strategy.mjs';
-import {category,strength,winning,points,makeRoom,apply,tickBots,botMove} from '../worker/game.mjs';
+import {category,strength,winning,points,makeRoom,apply,tickBots,botMove,deck} from '../worker/game.mjs';
 const rules={category,strength,winning};
 const play=patch=>chooseBotPlay({hand:[],seat:3,level:2,trump:'C',trick:[],played:[],publicDiscard:[],counts:[3,3,3,3],...patch},rules);
 test('bid evaluates suit length and high cards, and waits with a weak isolated grade card',()=>{
@@ -24,7 +24,8 @@ test('capture valuable points with the cheapest winning card, save a joker on a 
  assert.deepEqual(play({hand:['BJ','H3','D5'],trick:blank}),['H3']);
 });
 test('only throw publicly safe high cards and account for an opponent known to be void',()=>{
- assert.deepEqual(play({seat:0,hand:['S14','S13','H3']}),['S14','S13']);
+ const hand=['S14','S13'],remaining=[...hand,'S3','S4','H3','H4','D3','D4'],publicDiscard=deck().filter(id=>!remaining.includes(id)).slice(0,6),played=deck().filter(id=>!remaining.includes(id)&&!publicDiscard.includes(id));
+ assert.deepEqual(play({seat:0,hand,played,publicDiscard,counts:[2,2,2,2]}),['S14','S13']);
  assert.equal(play({seat:0,hand:['S13','S12','H3']}).length,1);
  assert.equal(play({seat:0,hand:['S14','S13','H3'],publicVoids:[[],['S'],[],[]]}).length,1);
 });
@@ -34,7 +35,8 @@ test('multi-card follow always follows all available lead suit cards',()=>{
  const partial=play({hand:['S3','H4','H5','BJ'],trick});assert.equal(partial.length,2);assert.ok(partial.includes('S3'));
 });
 test('preserve main J for a later bottom trick and discard short weak suits within 30 points',()=>{
- const trick=[{seat:0,cards:['S14']},{seat:1,cards:['S3']},{seat:2,cards:['S13']}];
+ // Trump was led: one of the two trumps must be followed. Save the main J for bottom.
+ const trick=[{seat:0,cards:['C14']},{seat:1,cards:['C3']},{seat:2,cards:['C13']}];
  assert.deepEqual(play({hand:['C11','BJ','H3'],level:11,trick}),['BJ']);
  const hand=['C2','C14','C13','C12','C11','C9','C8','S14','S13','S3','H3','H4','H7','D3','D4','D7','SJ','BJ'];
  const discard=chooseBotDiscard(hand,{level:2,trump:'C'},rules);assert.equal(discard.length,6);assert.ok(points(discard)<=30);assert.equal(discard.some(id=>['C2','C14','SJ','BJ'].includes(id)),false);

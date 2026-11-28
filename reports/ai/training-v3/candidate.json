@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "sourceHash": "8c94a702233141f88787fcc8255d967333453a5dfeac81280e846544cfcc8047",
+  "legacyHash": "58b4ce644978f04f107684b00b3b5700152a4bc1eda056d281eec67470cdc4e2",
+  "source": "synthetic-self-play-evolution",
+  "seed": 20261128,
+  "trainingSeedRange": [
+    100,
+    253
+  ],
+  "validationSeedRange": [
+    20000,
+    20153
+  ],
+  "heldoutSeedsUsed": false,
+  "weights": {
+    "control": 1.5393517338590113,
+    "points": 0.7519756897556094,
+    "void": 1.8078068347739207,
+    "bottom": 3,
+    "partner": 0.7093695496065395,
+    "draw": 0.47833807247255655,
+    "discardPoints": 1.023749975715112,
+    "risk": 1.2006150049807793,
+    "hook": 2.2052132701552747
+  },
+  "generationsCompleted": 4,
+  "candidatesEvaluated": 20,
+  "candidatesScreened": 24,
+  "tacticallyRejected": 4,
+  "elapsedMs": 10076.40857,
+  "budgetMinutes": 2,
+  "stoppedByBudget": false,
+  "fitness": 0.5870833333333334,
+  "games": 1024
+}

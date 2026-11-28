@@ -1,0 +1,54 @@
+name: Train card AI (free public runner)
+on:
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: 'Maximum training minutes (1–15)'
+        default: '3'
+        required: true
+      seed:
+        description: 'Synthetic training seed'
+        default: '20261128'
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: shengji-ai-training
+  cancel-in-progress: true
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - name: Train synthetic candidates (bounded, no external AI APIs)
+        env:
+          TRAIN_MINUTES: ${{ inputs.minutes }}
+          TRAIN_SEED: ${{ inputs.seed }}
+        run: |
+          node --input-type=module <<'JS'
+          import {train} from './scripts/train-bots.mjs';
+          const minutes=Number(process.env.TRAIN_MINUTES),seed=Number(process.env.TRAIN_SEED);
+          if(!Number.isInteger(minutes)||minutes<1||minutes>15||!Number.isSafeInteger(seed))throw new Error('Invalid bounded training inputs');
+          await train({minutes,seed,generations:6,population:6,seeds:4,out:'reports/ai/actions-candidate'});
+          JS
+      - name: Select against multiple synthetic opponents (validation only)
+        run: node scripts/select-bot-champion.mjs --training reports/ai/actions-candidate --seeds 8 --out reports/ai/actions-selected.json
+      - name: Independent candidate and current-champion comparison
+        run: |
+          AI_TEST_START=$((20000000 + GITHUB_RUN_ID % 1000000000))
+          node scripts/evaluate-bots.mjs --weights reports/ai/actions-selected.json --seeds 32 --rotate-seats --start "$AI_TEST_START" --minutes 2 --out reports/ai/actions-candidate-test.json
+          node scripts/evaluate-bots.mjs --seeds 32 --rotate-seats --start "$AI_TEST_START" --minutes 2 --out reports/ai/actions-current-test.json
+      - name: Describe artifacts
+        run: echo 'Training is synthetic and does not modify the live policy. Compare both test reports before local promotion.' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ai-training-${{ github.run_id }}
+          path: reports/ai/
+          retention-days: 14

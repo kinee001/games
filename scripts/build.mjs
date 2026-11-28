@@ -1,3 +1,4 @@
+import {build} from 'esbuild';
 import {createHash} from 'node:crypto';
 import {readFile,writeFile,mkdir,readdir} from 'node:fs/promises';
 let html=await readFile('index.html','utf8');
@@ -13,9 +14,6 @@ assets[extrasPath]={mime:'text/javascript; charset=utf-8',data:Buffer.from(extra
 await writeFile('worker/assets.mjs','export const assets='+JSON.stringify(assets)+';\n');
 await writeFile('worker/page.mjs','export const html='+JSON.stringify(html)+';\n');
 await mkdir('dist/server',{recursive:true});await mkdir('dist/.openai',{recursive:true});
-const source=async path=>(await readFile(path,'utf8')).replace(/^import .*;\n/gm,'').replace(/^export /gm,'');
-const strategy=await source('worker/strategy.mjs'),game=await source('worker/game.mjs');
-const worker=(await readFile('worker/index.mjs','utf8')).replace(/^import .*;\n/gm,'');
-await writeFile('dist/server/index.js','const html='+JSON.stringify(html)+';\nconst assets='+JSON.stringify(assets)+';\nconst TABLE_MESSAGES='+JSON.stringify(catalog)+';\n'+strategy+'\n'+game+'\n'+worker);
+await build({entryPoints:['worker/index.mjs'],outfile:'dist/server/index.js',bundle:true,format:'esm',platform:'browser',target:'es2022',minify:false,legalComments:'inline'});
 await writeFile('dist/.openai/hosting.json',await readFile('.openai/hosting.json'));
 console.log('Built Worker with embedded page, original music, interactions and room engine.');

@@ -1,0 +1,665 @@
+{
+  "generation": 0,
+  "games": 288,
+  "fitness": 0.5877083333333333,
+  "weights": {
+    "control": 1.7712690033322838,
+    "points": 0.610300792589756,
+    "void": 1.1421767861148033,
+    "bottom": 3,
+    "partner": 0.916828977225956,
+    "draw": 0.5682312868861245,
+    "discardPoints": 1.632043379625831,
+    "risk": 1.6347812860303652,
+    "hook": 1.6310197281897705
+  },
+  "validation": {
+    "games": 16,
+    "seeds": 4,
+    "wins": 11,
+    "winRate": 0.6875,
+    "cluster95": [
+      0.45293035859969716,
+      0.9220696414003029
+    ],
+    "attackerWinRate": 0.5,
+    "defenderWinRate": 0.875,
+    "meanIdleScore": 32.1875,
+    "bottomControlRate": 0.625,
+    "meanLevelGain": 0.4375,
+    "illegal": 0,
+    "failedThrows": 0,
+    "decisionMs": {
+      "median": 0.1924699999999575,
+      "p95": 0.5152889999999388,
+      "p99": 0.6769530000001396,
+      "max": 0.7903739999997015
+    },
+    "discardMs": {
+      "p95": 1.0679129999998622,
+      "max": 1.0679129999998622
+    },
+    "searchNodesMax": 0,
+    "fallbacks": 0
+  },
+  "candidates": [
+    {
+      "weights": {
+        "control": 1.7712690033322838,
+        "points": 0.610300792589756,
+        "void": 1.1421767861148033,
+        "bottom": 3,
+        "partner": 0.916828977225956,
+        "draw": 0.5682312868861245,
+        "discardPoints": 1.632043379625831,
+        "risk": 1.6347812860303652,
+        "hook": 1.6310197281897705
+      },
+      "fitness": 0.5877083333333333,
+      "runs": [
+        {
+          "games": 16,
+          "seeds": 4,
+          "wins": 10,
+          "winRate": 0.625,
+          "cluster95": [
+            0.38,
+            0.87
+          ],
+          "attackerWinRate": 0.75,
+          "defenderWinRate": 0.5,
+          "meanIdleScore": 33.75,
+          "bottomControlRate": 0.625,
+          "meanLevelGain": 0.25,
+          "illegal": 0,
+          "failedThrows": 0,
+          "decisionMs": {
+            "median": 0.1747840000002725,
+            "p95": 0.5173509999999624,
+            "p99": 0.7611900000001697,
+            "max": 1.1292560000001686
+          },
+          "discardMs": {
+            "p95": 1.2136030000001483,
+            "max": 1.2136030000001483
+          },
+          "searchNodesMax": 0,
+          "fallbacks": 0
+        },
+        {
+          "games": 16,
+          "seeds": 4,
+          "wins": 9,
+          "winRate": 0.5625,
+          "cluster95": [
+            0.44,
+            0.685
+          ],
+          "attackerWinRate": 0.75,
+          "defenderWinRate": 0.375,
+          "meanIdleScore": 32.8125,
+          "bottomControlRate": 0.6875,
+          "meanLevelGain": 0.125,
+          "illegal": 0,
+          "failedThrows": 0,
+          "decisionMs": {
+            "median": 0.18811399999958667,
+            "p95": 0.5579929999998967,
+            "p99": 0.7735990000001038,
+            "max": 0.8947920000000522
+          },
+          "discardMs": {
+            "p95": 1.7533180000000357,
+            "max": 1.7533180000000357
+          },
+          "searchNodesMax": 0,
+          "fallbacks": 0
+        },
+        {
+          "games": 16,
+          "seeds": 4,
+          "wins": 9,
+          "winRate": 0.5625,
+          "cluster95": [
+            0.44,
+            0.685
+          ],
+          "attackerWinRate": 0.75,
+          "defenderWinRate": 0.375,
+          "meanIdleScore": 30.3125,
+          "bottomControlRate": 0.75,
+          "meanLevelGain": 0.0625,
+          "illegal": 0,
+          "failedThrows": 0,
+          "decisionMs": {
+            "median": 0.18349699999998847,
+            "p95": 0.5921349999998711,
+            "p99": 0.7993679999999586,
+            "max": 1.2917319999996835
+          },
+          "discardMs": {
+            "p95": 1.7604890000002342,
+            "max": 1.7604890000002342
+          },
+          "searchNodesMax": 0,
+          "fallbacks": 0
+        }
+      ]
+    },
+    {
+      "weights": {
+        "control": 1.1966462834297453,
+        "points": 0.7713460233979412,
+        "void": 1.3052723541716342,
+        "bottom": 3,
+        "partner": 0.916828977225956,
+        "draw": 0.5471711154994378,
+        "discardPoints": 0.8912699189661473,
+        "risk": 1.340991951740726,
+        "hook": 2.028068605218026
+      },
+      "fitness": 0.5656249999999999,
+      "runs": [
+        {
+          "games": 16,
+          "seeds": 4,
+          "wins": 9,
+          "winRate": 0.5625,
+          "cluster95": [
+            0.44,
+            0.685
+          ],
+          "attackerWinRate": 0.75,
+          "defenderWinRate": 0.375,
+          "meanIdleScore": 32.8125,
+          "bottomControlRate": 0.5625,
+          "meanLevelGain": 0.3125,
+          "illegal": 0,
+          "failedThrows": 0,
+          "decisionMs": {
+            "median": 0.18962599999986196,
+            "p95": 0.6585150000000795,
+            "p99": 1.3767900000000282,
+            "max": 2.7146510000000035
+          },
+          "discardMs": {
+            "p95": 5.799059999999827,
+            "max": 5.799059999999827
+          },
+          "searchNodesMax": 0,
+          "fallbacks": 0
+        },
+        {
+          "games": 16,
+          "seeds": 4,
+          "wins": 9,
+          "winRate": 0.5625,
+          "cluster95": [
+            0.44,
+            0.685
+          ],
+          "attackerWinRate": 0.75,
+          "defenderWinRate": 0.375,
+          "meanIdleScore": 26.25,
+          "bottomControlRate": 0.625,
+          "meanLevelGain": 0,
+          "illegal": 0,
+          "failedThrows": 0,
+          "decisionMs": {
+            "median": 0.19149900000002162,
+            "p95": 0.542308999999932,
+            "p99": 0.8561329999999998,
+            "max": 5.1557990000001155
+          },
+          "discardMs": {
+            "p95": 1.1910199999999804,
+            "max": 1.1910199999999804
+          },
+          "searchNodesMax": 0,
+          "fallbacks": 0
+        },
+        {
+          "games": 16,
+          "seeds": 4,
+          "wins": 9,
+          "winRate": 0.5625,
+          "cluster95": [
+            0.44,
+            0.685
+          ],
+          "attackerWinRate": 0.75,
+          "defenderWinRate": 0.375,
+          "meanIdleScore": 26.5625,
+          "bottomControlRate": 0.625,
+          "meanLevelGain": 0,
+          "illegal": 0,
+          "failedThrows": 0,
+          "decisionMs": {
+            "median": 0.19802899999990586,
+            "p95": 0.5720440000000053,
+            "p99": 1.033001000000013,
+            "max": 4.623824999999897
+          },
+          "discardMs": {
+            "p95": 1.4511919999999918,
+            "max": 1.4511919999999918
+          },
+          "searchNodesMax": 0,
+          "fallbacks": 0
+        }
+      ]
+    },
+    {
+      "weights": {
+        "control": 1.3581285357882609,
+        "points": 0.6034789179359653,
+        "void": 1.2160819182617661,
+        "bottom": 3,
+        "partner": 0.9648017518020587,
+        "draw": 0.451247808823093,
+        "discardPoints": 1.1113875152009227,
+        "risk": 1.3696252084285045,
+        "hook": 1.7479067659000467
+      },
+      "fitness": 0.56375,
+      "runs": [
+        {
+          "games": 16,
+          "seeds": 4,
+          "wins": 9,
+          "winRate": 0.5625,
+          "cluster95": [
+            0.44,
+            0.685
+          ],
+          "attackerWinRate": 0.75,
+          "defenderWinRate": 0.375,
+          "meanIdleScore": 31.5625,
+          "bottomControlRate": 0.5625,
+          "meanLevelGain": 0.1875,
+          "illegal": 0,
+          "failedThrows": 0,
+          "decisionMs": {
+            "median": 0.16922599999998056,
+            "p95": 0.5147669999998925,
+            "p99": 0.7644150000000991,
+            "max": 0.9586589999998978
+          },
+          "discardMs": {
+            "p95": 3.4660859999999047,
+            "max": 3.4660859999999047
+          },
+          "searchNodesMax": 0,
+          "fallbacks": 0
+        },
+        {
+          "games": 16,
+          "seeds": 4,
+          "wins": 9,
+          "winRate": 0.5625,
+          "cluster95": [
+            0.44,
+            0.685
+          ],
+          "attackerWinRate": 0.75,
+          "defenderWinRate": 0.375,
+          "meanIdleScore": 29.375,
+          "bottomControlRate": 0.625,
+          "meanLevelGain": -0.0625,
+          "illegal": 0,
+          "failedThrows": 0,
+          "decisionMs": {
+            "median": 0.17203999999992448,
+            "p95": 0.48589399999991656,
+            "p99": 0.669161000000031,
+            "max": 0.9157829999999194
+          },
+          "discardMs": {
+            "p95": 1.0855200000000877,
+            "max": 1.0855200000000877
+          },
+          "searchNodesMax": 0,
+          "fallbacks": 0
+        },
+        {
+          "games": 16,
+          "seeds": 4,
+          "wins": 9,
+          "winRate": 0.5625,
+          "cluster95": [
+            0.44,
+            0.685
+          ],
+          "attackerWinRate": 0.75,
+          "defenderWinRate": 0.375,
+          "meanIdleScore": 27.5,
+          "bottomControlRate": 0.625,
+          "meanLevelGain": 0,
+          "illegal": 0,
+          "failedThrows": 0,
+          "decisionMs": {
+            "median": 0.1666410000000269,
+            "p95": 0.4774520000000848,
+            "p99": 0.6782650000000103,
+            "max": 0.8496140000002015
+          },
+          "discardMs": {
+            "p95": 1.0896960000000036,
+            "max": 1.0896960000000036
+          },
+          "searchNodesMax": 0,
+          "fallbacks": 0
+        }
+      ]
+    },
+    {
+      "weights": {
+        "control": 1.4338606089893007,
+        "points": 0.7713460233979412,
+        "void": 1.2160819182617661,
+        "bottom": 3,
+        "partner": 1.2642413761564844,
+        "draw": 0.5682312868861245,
+        "discardPoints": 1.2246251387855798,
+        "risk": 1.340991951740726,
+        "hook": 1.8260171698401486
+      },
+      "fitness": 0.56375,
+      "runs": [
+        {
+          "games": 16,
+          "seeds": 4,
+          "wins": 9,
+          "winRate": 0.5625,
+          "cluster95": [
+            0.44,
+            0.685
+          ],
+          "attackerWinRate": 0.75,
+          "defenderWinRate": 0.375,
+          "meanIdleScore": 33.125,
+          "bottomControlRate": 0.5625,
+          "meanLevelGain": 0.1875,
+          "illegal": 0,
+          "failedThrows": 0,
+          "decisionMs": {
+            "median": 0.16421799999989162,
+            "p95": 0.470690999999988,
+            "p99": 0.5842319999997017,
+            "max": 0.7244949999999335
+          },
+          "discardMs": {
+            "p95": 1.0956550000000789,
+            "max": 1.0956550000000789
+          },
+          "searchNodesMax": 0,
+          "fallbacks": 0
+        },
+        {
+          "games": 16,
+          "seeds": 4,
+          "wins": 9,
+          "winRate": 0.5625,
+          "cluster95": [
+            0.44,
+            0.685
+          ],
+          "attackerWinRate": 0.75,
+          "defenderWinRate": 0.375,
+          "meanIdleScore": 29.6875,
+          "bottomControlRate": 0.625,
+          "meanLevelGain": -0.0625,
+          "illegal": 0,
+          "failedThrows": 0,
+          "decisionMs": {
+            "median": 0.17937099999971906,
+            "p95": 0.526836000000003,
+            "p99": 0.8027430000001914,
+            "max": 1.0017439999996895
+          },
+          "discardMs": {
+            "p95": 1.2211340000003474,
+            "max": 1.2211340000003474
+          },
+          "searchNodesMax": 0,
+          "fallbacks": 0
+        },
+        {
+          "games": 16,
+          "seeds": 4,
+          "wins": 9,
+          "winRate": 0.5625,
+          "cluster95": [
+            0.44,
+            0.685
+          ],
+          "attackerWinRate": 0.75,
+          "defenderWinRate": 0.375,
+          "meanIdleScore": 27.1875,
+          "bottomControlRate": 0.625,
+          "meanLevelGain": 0,
+          "illegal": 0,
+          "failedThrows": 0,
+          "decisionMs": {
+            "median": 0.16666100000020379,
+            "p95": 0.47672000000011394,
+            "p99": 0.6051940000002105,
+            "max": 0.9443970000002082
+          },
+          "discardMs": {
+            "p95": 1.4029789999999593,
+            "max": 1.4029789999999593
+          },
+          "searchNodesMax": 0,
+          "fallbacks": 0
+        }
+      ]
+    },
+    {
+      "weights": {
+        "control": 1.3581285357882609,
+        "points": 0.6998985421869478,
+        "void": 1.5579900061183056,
+        "bottom": 2.9214295391010188,
+        "partner": 0.916828977225956,
+        "draw": 0.48076809665542575,
+        "discardPoints": 1.0637255480670456,
+        "risk": 1.0184008656087022,
+        "hook": 1.8714108691061495
+      },
+      "fitness": 0.563125,
+      "runs": [
+        {
+          "games": 16,
+          "seeds": 4,
+          "wins": 9,
+          "winRate": 0.5625,
+          "cluster95": [
+            0.44,
+            0.685
+          ],
+          "attackerWinRate": 0.75,
+          "defenderWinRate": 0.375,
+          "meanIdleScore": 32.1875,
+          "bottomControlRate": 0.5625,
+          "meanLevelGain": 0.125,
+          "illegal": 0,
+          "failedThrows": 0,
+          "decisionMs": {
+            "median": 0.18063299999994342,
+            "p95": 0.5411579999999958,
+            "p99": 0.6743580000000975,
+            "max": 1.2776999999999816
+          },
+          "discardMs": {
+            "p95": 1.3185210000000325,
+            "max": 1.3185210000000325
+          },
+          "searchNodesMax": 0,
+          "fallbacks": 0
+        },
+        {
+          "games": 16,
+          "seeds": 4,
+          "wins": 9,
+          "winRate": 0.5625,
+          "cluster95": [
+            0.44,
+            0.685
+          ],
+          "attackerWinRate": 0.75,
+          "defenderWinRate": 0.375,
+          "meanIdleScore": 29.375,
+          "bottomControlRate": 0.625,
+          "meanLevelGain": -0.0625,
+          "illegal": 0,
+          "failedThrows": 0,
+          "decisionMs": {
+            "median": 0.17240099999992253,
+            "p95": 0.5213880000000017,
+            "p99": 0.6516540000000077,
+            "max": 0.6961619999999584
+          },
+          "discardMs": {
+            "p95": 1.1170379999999795,
+            "max": 1.1170379999999795
+          },
+          "searchNodesMax": 0,
+          "fallbacks": 0
+        },
+        {
+          "games": 16,
+          "seeds": 4,
+          "wins": 9,
+          "winRate": 0.5625,
+          "cluster95": [
+            0.44,
+            0.685
+          ],
+          "attackerWinRate": 0.75,
+          "defenderWinRate": 0.375,
+          "meanIdleScore": 27.1875,
+          "bottomControlRate": 0.625,
+          "meanLevelGain": 0,
+          "illegal": 0,
+          "failedThrows": 0,
+          "decisionMs": {
+            "median": 0.1758150000000569,
+            "p95": 0.5142370000000938,
+            "p99": 0.7960520000001452,
+            "max": 5.256681000000071
+          },
+          "discardMs": {
+            "p95": 1.15146900000002,
+            "max": 1.15146900000002
+          },
+          "searchNodesMax": 0,
+          "fallbacks": 0
+        }
+      ]
+    },
+    {
+      "weights": {
+        "control": 1.3581285357882609,
+        "points": 0.7713460233979412,
+        "void": 1.2160819182617661,
+        "bottom": 3,
+        "partner": 0.916828977225956,
+        "draw": 0.5682312868861245,
+        "discardPoints": 1.2246251387855798,
+        "risk": 1.340991951740726,
+        "hook": 1.6310197281897705
+      },
+      "fitness": 0.5625000000000001,
+      "runs": [
+        {
+          "games": 16,
+          "seeds": 4,
+          "wins": 9,
+          "winRate": 0.5625,
+          "cluster95": [
+            0.44,
+            0.685
+          ],
+          "attackerWinRate": 0.75,
+          "defenderWinRate": 0.375,
+          "meanIdleScore": 31.875,
+          "bottomControlRate": 0.5625,
+          "meanLevelGain": 0.125,
+          "illegal": 0,
+          "failedThrows": 0,
+          "decisionMs": {
+            "median": 0.35551699999996345,
+            "p95": 1.136306000000019,
+            "p99": 3.6231619999999793,
+            "max": 7.267355999999992
+          },
+          "discardMs": {
+            "p95": 7.7565469999999905,
+            "max": 7.7565469999999905
+          },
+          "searchNodesMax": 0,
+          "fallbacks": 0
+        },
+        {
+          "games": 16,
+          "seeds": 4,
+          "wins": 9,
+          "winRate": 0.5625,
+          "cluster95": [
+            0.44,
+            0.685
+          ],
+          "attackerWinRate": 0.75,
+          "defenderWinRate": 0.375,
+          "meanIdleScore": 28.75,
+          "bottomControlRate": 0.625,
+          "meanLevelGain": -0.125,
+          "illegal": 0,
+          "failedThrows": 0,
+          "decisionMs": {
+            "median": 0.22226499999999305,
+            "p95": 0.7566830000000095,
+            "p99": 1.5476480000000379,
+            "max": 5.330983000000003
+          },
+          "discardMs": {
+            "p95": 1.6891610000000128,
+            "max": 1.6891610000000128
+          },
+          "searchNodesMax": 0,
+          "fallbacks": 0
+        },
+        {
+          "games": 16,
+          "seeds": 4,
+          "wins": 9,
+          "winRate": 0.5625,
+          "cluster95": [
+            0.44,
+            0.685
+          ],
+          "attackerWinRate": 0.75,
+          "defenderWinRate": 0.375,
+          "meanIdleScore": 27.1875,
+          "bottomControlRate": 0.625,
+          "meanLevelGain": 0,
+          "illegal": 0,
+          "failedThrows": 0,
+          "decisionMs": {
+            "median": 0.2069219999999632,
+            "p95": 0.7357409999999618,
+            "p99": 0.9777569999999969,
+            "max": 1.14220499999999
+          },
+          "discardMs": {
+            "p95": 1.8018019999999524,
+            "max": 1.8018019999999524
+          },
+          "searchNodesMax": 0,
+          "fallbacks": 0
+        }
+      ]
+    }
+  ]
+}

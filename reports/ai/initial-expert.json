@@ -1,0 +1,4421 @@
+{
+  "kind": "paired-offline-evaluation",
+  "revision": "unknown",
+  "syntheticOnly": true,
+  "protocol": "Four games per seed; both team assignments and both dealer parities, no discarded points awarded for bottom.",
+  "difficulty": "expert",
+  "opponent": "legacy",
+  "startSeed": 10000,
+  "elapsedMs": 754.448256,
+  "summary": {
+    "games": 32,
+    "seeds": 8,
+    "wins": 26,
+    "winRate": 0.8125,
+    "cluster95": [
+      0.6106801545932611,
+      1
+    ],
+    "attackerWinRate": 0.6875,
+    "defenderWinRate": 0.9375,
+    "meanIdleScore": 31.25,
+    "bottomControlRate": 0.6875,
+    "meanLevelGain": 0.5,
+    "illegal": 0,
+    "failedThrows": 0,
+    "decisionMs": {
+      "median": 0.7187750000000506,
+      "p95": 2.8099129999999946,
+      "p99": 5.112761000000006,
+      "max": 8.756946
+    },
+    "discardMs": {
+      "p95": 7.852598999999998,
+      "max": 7.852598999999998
+    },
+    "searchNodesMax": 100,
+    "fallbacks": 0
+  },
+  "results": [
+    {
+      "seed": 10000,
+      "dealer": 0,
+      "advancedTeam": 0,
+      "win": true,
+      "score": 10,
+      "attackTeam": 1,
+      "bottomTaken": false,
+      "advancedBottom": true,
+      "steps": 2,
+      "hook": false,
+      "illegal": 0,
+      "failedThrows": 0,
+      "turns": 44,
+      "discardMs": 7.852598999999998,
+      "decisions": [
+        {
+          "ms": 8.756946,
+          "nodes": 0,
+          "candidates": 13,
+          "fallback": false
+        },
+        {
+          "ms": 0.11791800000000308,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 5.112761000000006,
+          "nodes": 20,
+          "candidates": 12,
+          "fallback": false
+        },
+        {
+          "ms": 4.221896000000001,
+          "nodes": 50,
+          "candidates": 5,
+          "fallback": false
+        },
+        {
+          "ms": 3.8049759999999964,
+          "nodes": 70,
+          "candidates": 10,
+          "fallback": false
+        },
+        {
+          "ms": 2.7026320000000084,
+          "nodes": 40,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 3.168265000000005,
+          "nodes": 70,
+          "candidates": 9,
+          "fallback": false
+        },
+        {
+          "ms": 1.8877609999999834,
+          "nodes": 30,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 2.833660000000009,
+          "nodes": 70,
+          "candidates": 8,
+          "fallback": false
+        },
+        {
+          "ms": 2.1866430000000037,
+          "nodes": 50,
+          "candidates": 8,
+          "fallback": false
+        },
+        {
+          "ms": 1.239643000000001,
+          "nodes": 36,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.9699149999999861,
+          "nodes": 0,
+          "candidates": 7,
+          "fallback": false
+        },
+        {
+          "ms": 2.6758409999999913,
+          "nodes": 70,
+          "candidates": 6,
+          "fallback": false
+        },
+        {
+          "ms": 2.138019000000014,
+          "nodes": 50,
+          "candidates": 6,
+          "fallback": false
+        },
+        {
+          "ms": 1.4732050000000072,
+          "nodes": 36,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.40592300000000137,
+          "nodes": 0,
+          "candidates": 5,
+          "fallback": false
+        },
+        {
+          "ms": 7.5153099999999995,
+          "nodes": 1,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 1.2269229999999993,
+          "nodes": 96,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 1.158690000000007,
+          "nodes": 96,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.0190990000000113,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.8791370000000143,
+          "nodes": 72,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.3239189999999894,
+          "nodes": 28,
+          "candidates": 2,
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "seed": 10000,
+      "dealer": 0,
+      "advancedTeam": 1,
+      "win": false,
+      "score": 15,
+      "attackTeam": 1,
+      "bottomTaken": false,
+      "advancedBottom": false,
+      "steps": -2,
+      "hook": false,
+      "illegal": 0,
+      "failedThrows": 0,
+      "turns": 40,
+      "discardMs": null,
+      "decisions": [
+        {
+          "ms": 1.4066040000000157,
+          "nodes": 24,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 1.2386109999999917,
+          "nodes": 0,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 2.1830870000000004,
+          "nodes": 36,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.8316059999999936,
+          "nodes": 0,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 1.7656059999999911,
+          "nodes": 24,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.8978360000000123,
+          "nodes": 0,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.028753999999992175,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.023786000000001195,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.014240999999998394,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.013619999999974652,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 1.2343940000000089,
+          "nodes": 48,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.31870100000000434,
+          "nodes": 0,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 2.2080040000000167,
+          "nodes": 70,
+          "candidates": 6,
+          "fallback": false
+        },
+        {
+          "ms": 1.2689670000000035,
+          "nodes": 30,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 2.687699000000009,
+          "nodes": 60,
+          "candidates": 10,
+          "fallback": false
+        },
+        {
+          "ms": 0.3904899999999998,
+          "nodes": 0,
+          "candidates": 10,
+          "fallback": false
+        },
+        {
+          "ms": 1.4761990000000083,
+          "nodes": 96,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.25279199999999946,
+          "nodes": 0,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.7193369999999959,
+          "nodes": 60,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.19847999999998933,
+          "nodes": 0,
+          "candidates": 2,
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "seed": 10000,
+      "dealer": 1,
+      "advancedTeam": 0,
+      "win": false,
+      "score": 35,
+      "attackTeam": 0,
+      "bottomTaken": false,
+      "advancedBottom": false,
+      "steps": -1,
+      "hook": false,
+      "illegal": 0,
+      "failedThrows": 0,
+      "turns": 44,
+      "discardMs": null,
+      "decisions": [
+        {
+          "ms": 1.5789249999999981,
+          "nodes": 24,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.9607910000000004,
+          "nodes": 0,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 2.0468119999999885,
+          "nodes": 36,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.6396360000000243,
+          "nodes": 0,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 1.3943960000000004,
+          "nodes": 24,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.5754390000000171,
+          "nodes": 0,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.027741999999989275,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.03237899999999172,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 2.694069000000013,
+          "nodes": 70,
+          "candidates": 8,
+          "fallback": false
+        },
+        {
+          "ms": 0.037737000000021226,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 1.7331680000000063,
+          "nodes": 60,
+          "candidates": 7,
+          "fallback": false
+        },
+        {
+          "ms": 0.48321999999998866,
+          "nodes": 0,
+          "candidates": 7,
+          "fallback": false
+        },
+        {
+          "ms": 1.223998999999992,
+          "nodes": 24,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.3863939999999957,
+          "nodes": 0,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 2.5625610000000165,
+          "nodes": 70,
+          "candidates": 5,
+          "fallback": false
+        },
+        {
+          "ms": 1.1775090000000148,
+          "nodes": 40,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.025628999999980806,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.5579119999999875,
+          "nodes": 0,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 1.2573599999999772,
+          "nodes": 96,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.028253000000006523,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.9568050000000028,
+          "nodes": 40,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.24031299999998623,
+          "nodes": 0,
+          "candidates": 2,
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "seed": 10000,
+      "dealer": 1,
+      "advancedTeam": 1,
+      "win": true,
+      "score": 20,
+      "attackTeam": 0,
+      "bottomTaken": false,
+      "advancedBottom": true,
+      "steps": 1,
+      "hook": false,
+      "illegal": 0,
+      "failedThrows": 0,
+      "turns": 36,
+      "discardMs": 7.145882,
+      "decisions": [
+        {
+          "ms": 3.1771789999999953,
+          "nodes": 70,
+          "candidates": 13,
+          "fallback": false
+        },
+        {
+          "ms": 1.274074999999982,
+          "nodes": 50,
+          "candidates": 5,
+          "fallback": false
+        },
+        {
+          "ms": 3.2490669999999966,
+          "nodes": 70,
+          "candidates": 11,
+          "fallback": false
+        },
+        {
+          "ms": 0.029303999999996222,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 2.817916000000025,
+          "nodes": 48,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.6896509999999978,
+          "nodes": 0,
+          "candidates": 10,
+          "fallback": false
+        },
+        {
+          "ms": 5.0532619999999895,
+          "nodes": 37,
+          "candidates": 11,
+          "fallback": false
+        },
+        {
+          "ms": 5.033782000000002,
+          "nodes": 36,
+          "candidates": 84,
+          "fallback": false
+        },
+        {
+          "ms": 1.49172200000001,
+          "nodes": 70,
+          "candidates": 6,
+          "fallback": false
+        },
+        {
+          "ms": 0.7983250000000055,
+          "nodes": 40,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 1.5386940000000209,
+          "nodes": 70,
+          "candidates": 5,
+          "fallback": false
+        },
+        {
+          "ms": 0.8271589999999946,
+          "nodes": 30,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 1.7031320000000107,
+          "nodes": 96,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 1.546305000000018,
+          "nodes": 96,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 1.2147539999999992,
+          "nodes": 96,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.02543899999997734,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.8098329999999976,
+          "nodes": 70,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.027170999999981404,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "seed": 10001,
+      "dealer": 0,
+      "advancedTeam": 0,
+      "win": true,
+      "score": 0,
+      "attackTeam": 1,
+      "bottomTaken": false,
+      "advancedBottom": true,
+      "steps": 2,
+      "hook": false,
+      "illegal": 0,
+      "failedThrows": 0,
+      "turns": 40,
+      "discardMs": 1.9266090000000133,
+      "decisions": [
+        {
+          "ms": 3.6731069999999875,
+          "nodes": 70,
+          "candidates": 12,
+          "fallback": false
+        },
+        {
+          "ms": 1.409407999999985,
+          "nodes": 30,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 2.249678000000017,
+          "nodes": 60,
+          "candidates": 55,
+          "fallback": false
+        },
+        {
+          "ms": 0.655680000000018,
+          "nodes": 0,
+          "candidates": 10,
+          "fallback": false
+        },
+        {
+          "ms": 2.6086099999999988,
+          "nodes": 70,
+          "candidates": 9,
+          "fallback": false
+        },
+        {
+          "ms": 0.9794489999999882,
+          "nodes": 20,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 8.338292999999965,
+          "nodes": 0,
+          "candidates": 8,
+          "fallback": false
+        },
+        {
+          "ms": 1.0182369999999992,
+          "nodes": 20,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 2.0834369999999467,
+          "nodes": 70,
+          "candidates": 7,
+          "fallback": false
+        },
+        {
+          "ms": 1.3083659999999782,
+          "nodes": 40,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 2.3140450000000214,
+          "nodes": 70,
+          "candidates": 6,
+          "fallback": false
+        },
+        {
+          "ms": 0.026208999999994376,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 1.6012680000000046,
+          "nodes": 70,
+          "candidates": 5,
+          "fallback": false
+        },
+        {
+          "ms": 1.391730999999993,
+          "nodes": 50,
+          "candidates": 5,
+          "fallback": false
+        },
+        {
+          "ms": 5.033021000000019,
+          "nodes": 100,
+          "candidates": 5,
+          "fallback": false
+        },
+        {
+          "ms": 1.1118700000000104,
+          "nodes": 96,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 1.1458709999999996,
+          "nodes": 96,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 5.466456000000051,
+          "nodes": 0,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 1.2526920000000246,
+          "nodes": 87,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.5152379999999539,
+          "nodes": 28,
+          "candidates": 2,
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "seed": 10001,
+      "dealer": 0,
+      "advancedTeam": 1,
+      "win": false,
+      "score": 35,
+      "attackTeam": 1,
+      "bottomTaken": false,
+      "advancedBottom": false,
+      "steps": -1,
+      "hook": false,
+      "illegal": 0,
+      "failedThrows": 0,
+      "turns": 36,
+      "discardMs": null,
+      "decisions": [
+        {
+          "ms": 5.05225999999999,
+          "nodes": 55,
+          "candidates": 10,
+          "fallback": false
+        },
+        {
+          "ms": 0.7048739999999611,
+          "nodes": 0,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 2.4413170000000264,
+          "nodes": 48,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.3253609999999867,
+          "nodes": 0,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 1.8864389999999958,
+          "nodes": 70,
+          "candidates": 10,
+          "fallback": false
+        },
+        {
+          "ms": 1.5456650000000423,
+          "nodes": 50,
+          "candidates": 36,
+          "fallback": false
+        },
+        {
+          "ms": 1.2564870000000496,
+          "nodes": 70,
+          "candidates": 7,
+          "fallback": false
+        },
+        {
+          "ms": 0.908362000000011,
+          "nodes": 50,
+          "candidates": 7,
+          "fallback": false
+        },
+        {
+          "ms": 1.4526729999999475,
+          "nodes": 70,
+          "candidates": 6,
+          "fallback": false
+        },
+        {
+          "ms": 1.197979000000032,
+          "nodes": 30,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.5502710000000093,
+          "nodes": 24,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.2593620000000101,
+          "nodes": 0,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.9191880000000197,
+          "nodes": 100,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.017216000000018994,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.013911000000007334,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.013109999999983302,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.7115640000000099,
+          "nodes": 68,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.13583500000004278,
+          "nodes": 0,
+          "candidates": 2,
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "seed": 10001,
+      "dealer": 1,
+      "advancedTeam": 0,
+      "win": false,
+      "score": 25,
+      "attackTeam": 0,
+      "bottomTaken": false,
+      "advancedBottom": false,
+      "steps": -1,
+      "hook": false,
+      "illegal": 0,
+      "failedThrows": 0,
+      "turns": 40,
+      "discardMs": null,
+      "decisions": [
+        {
+          "ms": 1.9559340000000134,
+          "nodes": 60,
+          "candidates": 10,
+          "fallback": false
+        },
+        {
+          "ms": 0.33402399999999943,
+          "nodes": 0,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 1.4283169999999927,
+          "nodes": 48,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.29588699999999335,
+          "nodes": 0,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 1.5434510000000046,
+          "nodes": 70,
+          "candidates": 10,
+          "fallback": false
+        },
+        {
+          "ms": 1.305011000000036,
+          "nodes": 50,
+          "candidates": 9,
+          "fallback": false
+        },
+        {
+          "ms": 1.329718000000014,
+          "nodes": 70,
+          "candidates": 8,
+          "fallback": false
+        },
+        {
+          "ms": 0.016074000000003252,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 5.791836999999987,
+          "nodes": 11,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.26108399999998255,
+          "nodes": 0,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.5952389999999923,
+          "nodes": 36,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.23244099999999435,
+          "nodes": 0,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.014320999999995365,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.013029999999957909,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.970185000000015,
+          "nodes": 100,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.18581100000000106,
+          "nodes": 0,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.5604060000000004,
+          "nodes": 96,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.12901500000003807,
+          "nodes": 0,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 4.543521999999996,
+          "nodes": 60,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.12054200000000037,
+          "nodes": 0,
+          "candidates": 2,
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "seed": 10001,
+      "dealer": 1,
+      "advancedTeam": 1,
+      "win": false,
+      "score": 40,
+      "attackTeam": 0,
+      "bottomTaken": false,
+      "advancedBottom": true,
+      "steps": 0,
+      "hook": false,
+      "illegal": 0,
+      "failedThrows": 0,
+      "turns": 40,
+      "discardMs": 1.2645800000000236,
+      "decisions": [
+        {
+          "ms": 3.0403519999999844,
+          "nodes": 70,
+          "candidates": 12,
+          "fallback": false
+        },
+        {
+          "ms": 0.02478800000000092,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 3.02776300000005,
+          "nodes": 70,
+          "candidates": 11,
+          "fallback": false
+        },
+        {
+          "ms": 1.479154000000051,
+          "nodes": 30,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 2.5696810000000028,
+          "nodes": 60,
+          "candidates": 45,
+          "fallback": false
+        },
+        {
+          "ms": 0.6620199999999841,
+          "nodes": 0,
+          "candidates": 10,
+          "fallback": false
+        },
+        {
+          "ms": 2.0171870000000354,
+          "nodes": 60,
+          "candidates": 8,
+          "fallback": false
+        },
+        {
+          "ms": 0.02674000000001797,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 1.780699000000027,
+          "nodes": 60,
+          "candidates": 7,
+          "fallback": false
+        },
+        {
+          "ms": 0.5316420000000335,
+          "nodes": 0,
+          "candidates": 7,
+          "fallback": false
+        },
+        {
+          "ms": 1.923183999999992,
+          "nodes": 60,
+          "candidates": 6,
+          "fallback": false
+        },
+        {
+          "ms": 0.48575299999998833,
+          "nodes": 0,
+          "candidates": 6,
+          "fallback": false
+        },
+        {
+          "ms": 1.4615380000000187,
+          "nodes": 70,
+          "candidates": 5,
+          "fallback": false
+        },
+        {
+          "ms": 0.026450000000011187,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 1.5633809999999926,
+          "nodes": 100,
+          "candidates": 5,
+          "fallback": false
+        },
+        {
+          "ms": 0.9981179999999767,
+          "nodes": 96,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.988693000000012,
+          "nodes": 96,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.8718559999999798,
+          "nodes": 96,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.7131370000000175,
+          "nodes": 70,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.02891400000004296,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "seed": 10002,
+      "dealer": 0,
+      "advancedTeam": 0,
+      "win": true,
+      "score": 35,
+      "attackTeam": 1,
+      "bottomTaken": false,
+      "advancedBottom": true,
+      "steps": 1,
+      "hook": false,
+      "illegal": 0,
+      "failedThrows": 0,
+      "turns": 44,
+      "discardMs": 4.193283000000008,
+      "decisions": [
+        {
+          "ms": 3.281264999999962,
+          "nodes": 70,
+          "candidates": 12,
+          "fallback": false
+        },
+        {
+          "ms": 0.6634220000000255,
+          "nodes": 20,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.015742999999986296,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.5906920000000468,
+          "nodes": 0,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 1.3711509999999976,
+          "nodes": 60,
+          "candidates": 10,
+          "fallback": false
+        },
+        {
+          "ms": 0.5521539999999732,
+          "nodes": 0,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 1.3238289999999893,
+          "nodes": 60,
+          "candidates": 9,
+          "fallback": false
+        },
+        {
+          "ms": 0.3090869999999768,
+          "nodes": 0,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 5.158460999999988,
+          "nodes": 0,
+          "candidates": 8,
+          "fallback": false
+        },
+        {
+          "ms": 3.330461000000014,
+          "nodes": 50,
+          "candidates": 8,
+          "fallback": false
+        },
+        {
+          "ms": 1.1894159999999943,
+          "nodes": 60,
+          "candidates": 7,
+          "fallback": false
+        },
+        {
+          "ms": 0.2749059999999872,
+          "nodes": 0,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 1.2229869999999892,
+          "nodes": 70,
+          "candidates": 6,
+          "fallback": false
+        },
+        {
+          "ms": 0.5936060000000225,
+          "nodes": 40,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 1.1772379999999885,
+          "nodes": 70,
+          "candidates": 5,
+          "fallback": false
+        },
+        {
+          "ms": 1.2724420000000123,
+          "nodes": 50,
+          "candidates": 5,
+          "fallback": false
+        },
+        {
+          "ms": 1.0553140000000099,
+          "nodes": 96,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.6249839999999836,
+          "nodes": 100,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.7081989999999792,
+          "nodes": 96,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.014763000000016291,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.014171000000033018,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.13088799999997036,
+          "nodes": 0,
+          "candidates": 2,
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "seed": 10002,
+      "dealer": 0,
+      "advancedTeam": 1,
+      "win": false,
+      "score": 30,
+      "attackTeam": 1,
+      "bottomTaken": false,
+      "advancedBottom": false,
+      "steps": -1,
+      "hook": false,
+      "illegal": 0,
+      "failedThrows": 0,
+      "turns": 40,
+      "discardMs": null,
+      "decisions": [
+        {
+          "ms": 1.1298759999999675,
+          "nodes": 36,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.5085480000000189,
+          "nodes": 0,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 2.4972910000000184,
+          "nodes": 70,
+          "candidates": 11,
+          "fallback": false
+        },
+        {
+          "ms": 0.8337290000000053,
+          "nodes": 20,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.9085020000000554,
+          "nodes": 36,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.36675400000001446,
+          "nodes": 0,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 2.690823000000023,
+          "nodes": 70,
+          "candidates": 9,
+          "fallback": false
+        },
+        {
+          "ms": 1.2056609999999637,
+          "nodes": 20,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.02412600000002385,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.8592280000000301,
+          "nodes": 0,
+          "candidates": 7,
+          "fallback": false
+        },
+        {
+          "ms": 1.405212000000006,
+          "nodes": 48,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.48417100000000346,
+          "nodes": 0,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 1.4277969999999982,
+          "nodes": 36,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.02414699999997083,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 1.1660610000000133,
+          "nodes": 96,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.022955000000024484,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 1.1888349999999832,
+          "nodes": 96,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 1.2610540000000015,
+          "nodes": 96,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.4375109999999722,
+          "nodes": 60,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.13757799999996223,
+          "nodes": 0,
+          "candidates": 2,
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "seed": 10002,
+      "dealer": 1,
+      "advancedTeam": 0,
+      "win": true,
+      "score": 30,
+      "attackTeam": 0,
+      "bottomTaken": true,
+      "advancedBottom": true,
+      "steps": 0,
+      "hook": false,
+      "illegal": 0,
+      "failedThrows": 0,
+      "turns": 40,
+      "discardMs": null,
+      "decisions": [
+        {
+          "ms": 1.1448889999999778,
+          "nodes": 36,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.432502999999997,
+          "nodes": 0,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 1.7272779999999557,
+          "nodes": 70,
+          "candidates": 11,
+          "fallback": false
+        },
+        {
+          "ms": 0.6096110000000294,
+          "nodes": 20,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 1.137237999999968,
+          "nodes": 36,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.282325999999955,
+          "nodes": 0,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 1.6809190000000171,
+          "nodes": 70,
+          "candidates": 9,
+          "fallback": false
+        },
+        {
+          "ms": 0.02694000000002461,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.050145999999983815,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.28012300000000323,
+          "nodes": 0,
+          "candidates": 7,
+          "fallback": false
+        },
+        {
+          "ms": 0.9030440000000226,
+          "nodes": 48,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.21290100000004486,
+          "nodes": 0,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 1.5407170000000292,
+          "nodes": 70,
+          "candidates": 5,
+          "fallback": false
+        },
+        {
+          "ms": 0.7136980000000221,
+          "nodes": 40,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.950965999999994,
+          "nodes": 96,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.024305999999967298,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.7953319999999735,
+          "nodes": 96,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.01958999999999378,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.5830699999999638,
+          "nodes": 46,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.13423199999999724,
+          "nodes": 0,
+          "candidates": 2,
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "seed": 10002,
+      "dealer": 1,
+      "advancedTeam": 1,
+      "win": true,
+      "score": 25,
+      "attackTeam": 0,
+      "bottomTaken": false,
+      "advancedBottom": true,
+      "steps": 1,
+      "hook": false,
+      "illegal": 0,
+      "failedThrows": 0,
+      "turns": 32,
+      "discardMs": 1.0220540000000256,
+      "decisions": [
+        {
+          "ms": 1.9320379999999773,
+          "nodes": 70,
+          "candidates": 12,
+          "fallback": false
+        },
+        {
+          "ms": 0.9215719999999692,
+          "nodes": 40,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.017326000000025488,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.3136339999999791,
+          "nodes": 0,
+          "candidates": 6,
+          "fallback": false
+        },
+        {
+          "ms": 1.7634029999999825,
+          "nodes": 60,
+          "candidates": 9,
+          "fallback": false
+        },
+        {
+          "ms": 0.27357399999999643,
+          "nodes": 0,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 1.5795459999999935,
+          "nodes": 60,
+          "candidates": 56,
+          "fallback": false
+        },
+        {
+          "ms": 0.4841709999999466,
+          "nodes": 0,
+          "candidates": 6,
+          "fallback": false
+        },
+        {
+          "ms": 0.9618230000000381,
+          "nodes": 70,
+          "candidates": 5,
+          "fallback": false
+        },
+        {
+          "ms": 0.4510710000000131,
+          "nodes": 30,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.7322060000000192,
+          "nodes": 96,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.15865999999999758,
+          "nodes": 0,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.5798360000000002,
+          "nodes": 96,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.1322099999999864,
+          "nodes": 0,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.4758979999999724,
+          "nodes": 50,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.39148099999999886,
+          "nodes": 20,
+          "candidates": 2,
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "seed": 10003,
+      "dealer": 0,
+      "advancedTeam": 0,
+      "win": true,
+      "score": 20,
+      "attackTeam": 1,
+      "bottomTaken": false,
+      "advancedBottom": true,
+      "steps": 1,
+      "hook": false,
+      "illegal": 0,
+      "failedThrows": 0,
+      "turns": 32,
+      "discardMs": 1.0083020000000147,
+      "decisions": [
+        {
+          "ms": 1.9491029999999796,
+          "nodes": 70,
+          "candidates": 13,
+          "fallback": false
+        },
+        {
+          "ms": 0.0167149999999765,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 1.4756280000000288,
+          "nodes": 70,
+          "candidates": 11,
+          "fallback": false
+        },
+        {
+          "ms": 1.173281999999972,
+          "nodes": 50,
+          "candidates": 45,
+          "fallback": false
+        },
+        {
+          "ms": 1.522429000000045,
+          "nodes": 70,
+          "candidates": 9,
+          "fallback": false
+        },
+        {
+          "ms": 0.949544000000003,
+          "nodes": 50,
+          "candidates": 6,
+          "fallback": false
+        },
+        {
+          "ms": 0.8143200000000093,
+          "nodes": 70,
+          "candidates": 6,
+          "fallback": false
+        },
+        {
+          "ms": 0.37065999999998667,
+          "nodes": 20,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.4772310000000175,
+          "nodes": 36,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.2168280000000209,
+          "nodes": 0,
+          "candidates": 5,
+          "fallback": false
+        },
+        {
+          "ms": 0.6344890000000305,
+          "nodes": 96,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.023365000000012515,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.9662890000000175,
+          "nodes": 96,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.015223000000048614,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.4490289999999959,
+          "nodes": 68,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.2386809999999855,
+          "nodes": 28,
+          "candidates": 2,
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "seed": 10003,
+      "dealer": 0,
+      "advancedTeam": 1,
+      "win": true,
+      "score": 50,
+      "attackTeam": 1,
+      "bottomTaken": false,
+      "advancedBottom": false,
+      "steps": 0,
+      "hook": false,
+      "illegal": 0,
+      "failedThrows": 0,
+      "turns": 44,
+      "discardMs": null,
+      "decisions": [
+        {
+          "ms": 1.555388999999991,
+          "nodes": 60,
+          "candidates": 12,
+          "fallback": false
+        },
+        {
+          "ms": 0.01586400000002186,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 2.8099129999999946,
+          "nodes": 70,
+          "candidates": 11,
+          "fallback": false
+        },
+        {
+          "ms": 0.9494940000000156,
+          "nodes": 20,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 2.524372000000028,
+          "nodes": 70,
+          "candidates": 11,
+          "fallback": false
+        },
+        {
+          "ms": 1.2454510000000028,
+          "nodes": 30,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.025708999999949356,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.7190759999999727,
+          "nodes": 0,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 2.243067999999994,
+          "nodes": 70,
+          "candidates": 8,
+          "fallback": false
+        },
+        {
+          "ms": 1.8731690000000185,
+          "nodes": 50,
+          "candidates": 8,
+          "fallback": false
+        },
+        {
+          "ms": 0.8387360000000399,
+          "nodes": 24,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 1.1536919999999782,
+          "nodes": 0,
+          "candidates": 6,
+          "fallback": false
+        },
+        {
+          "ms": 0.025588000000027478,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.38291800000001786,
+          "nodes": 0,
+          "candidates": 5,
+          "fallback": false
+        },
+        {
+          "ms": 1.143316000000027,
+          "nodes": 60,
+          "candidates": 5,
+          "fallback": false
+        },
+        {
+          "ms": 0.32527200000004086,
+          "nodes": 0,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 1.420455000000004,
+          "nodes": 96,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.2767679999999473,
+          "nodes": 0,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.5810169999999744,
+          "nodes": 96,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.570081000000016,
+          "nodes": 96,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.896534000000031,
+          "nodes": 96,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.35437500000000455,
+          "nodes": 20,
+          "candidates": 2,
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "seed": 10003,
+      "dealer": 1,
+      "advancedTeam": 0,
+      "win": true,
+      "score": 50,
+      "attackTeam": 0,
+      "bottomTaken": false,
+      "advancedBottom": false,
+      "steps": 0,
+      "hook": false,
+      "illegal": 0,
+      "failedThrows": 0,
+      "turns": 44,
+      "discardMs": null,
+      "decisions": [
+        {
+          "ms": 1.9426030000000196,
+          "nodes": 60,
+          "candidates": 12,
+          "fallback": false
+        },
+        {
+          "ms": 0.016554999999982556,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 1.6330970000000207,
+          "nodes": 70,
+          "candidates": 11,
+          "fallback": false
+        },
+        {
+          "ms": 0.8255570000000034,
+          "nodes": 20,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 2.410710999999992,
+          "nodes": 70,
+          "candidates": 11,
+          "fallback": false
+        },
+        {
+          "ms": 0.016015000000038526,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.7122960000000376,
+          "nodes": 24,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.30064399999997704,
+          "nodes": 0,
+          "candidates": 6,
+          "fallback": false
+        },
+        {
+          "ms": 0.015143000000023221,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.4767800000000193,
+          "nodes": 0,
+          "candidates": 5,
+          "fallback": false
+        },
+        {
+          "ms": 1.691804999999988,
+          "nodes": 60,
+          "candidates": 7,
+          "fallback": false
+        },
+        {
+          "ms": 0.4435299999999529,
+          "nodes": 0,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 1.858255999999983,
+          "nodes": 60,
+          "candidates": 6,
+          "fallback": false
+        },
+        {
+          "ms": 0.4288280000000668,
+          "nodes": 0,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 1.2662219999999706,
+          "nodes": 60,
+          "candidates": 5,
+          "fallback": false
+        },
+        {
+          "ms": 0.421196000000009,
+          "nodes": 0,
+          "candidates": 5,
+          "fallback": false
+        },
+        {
+          "ms": 1.1075029999999515,
+          "nodes": 96,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.560626999999954,
+          "nodes": 100,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.8149200000000292,
+          "nodes": 96,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.16560000000004038,
+          "nodes": 0,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.46833700000001954,
+          "nodes": 52,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.022132999999939784,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "seed": 10003,
+      "dealer": 1,
+      "advancedTeam": 1,
+      "win": true,
+      "score": 15,
+      "attackTeam": 0,
+      "bottomTaken": false,
+      "advancedBottom": true,
+      "steps": 2,
+      "hook": false,
+      "illegal": 0,
+      "failedThrows": 0,
+      "turns": 36,
+      "discardMs": 1.6502819999999474,
+      "decisions": [
+        {
+          "ms": 3.1762469999999894,
+          "nodes": 70,
+          "candidates": 13,
+          "fallback": false
+        },
+        {
+          "ms": 3.1236180000000786,
+          "nodes": 50,
+          "candidates": 6,
+          "fallback": false
+        },
+        {
+          "ms": 4.972609000000034,
+          "nodes": 60,
+          "candidates": 9,
+          "fallback": false
+        },
+        {
+          "ms": 0.5675170000000662,
+          "nodes": 0,
+          "candidates": 165,
+          "fallback": false
+        },
+        {
+          "ms": 1.5166999999999007,
+          "nodes": 70,
+          "candidates": 9,
+          "fallback": false
+        },
+        {
+          "ms": 0.898998000000006,
+          "nodes": 40,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 1.176947000000041,
+          "nodes": 60,
+          "candidates": 7,
+          "fallback": false
+        },
+        {
+          "ms": 0.2323709999999437,
+          "nodes": 0,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 1.035003999999958,
+          "nodes": 70,
+          "candidates": 6,
+          "fallback": false
+        },
+        {
+          "ms": 0.9919080000000804,
+          "nodes": 50,
+          "candidates": 6,
+          "fallback": false
+        },
+        {
+          "ms": 1.0559039999999413,
+          "nodes": 70,
+          "candidates": 6,
+          "fallback": false
+        },
+        {
+          "ms": 0.5876369999999724,
+          "nodes": 30,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.8092120000000023,
+          "nodes": 96,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.16454899999996542,
+          "nodes": 0,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 1.0309169999999312,
+          "nodes": 96,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.697593999999981,
+          "nodes": 96,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.4492490000000089,
+          "nodes": 70,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.014271000000007916,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "seed": 10004,
+      "dealer": 0,
+      "advancedTeam": 0,
+      "win": true,
+      "score": 35,
+      "attackTeam": 1,
+      "bottomTaken": false,
+      "advancedBottom": true,
+      "steps": 1,
+      "hook": false,
+      "illegal": 0,
+      "failedThrows": 0,
+      "turns": 36,
+      "discardMs": 0.9491629999999986,
+      "decisions": [
+        {
+          "ms": 2.0821540000000596,
+          "nodes": 70,
+          "candidates": 12,
+          "fallback": false
+        },
+        {
+          "ms": 3.273743999999965,
+          "nodes": 20,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.015684000000078413,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.33391500000004726,
+          "nodes": 0,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.7417500000000246,
+          "nodes": 36,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.4737160000000813,
+          "nodes": 0,
+          "candidates": 10,
+          "fallback": false
+        },
+        {
+          "ms": 2.241335999999933,
+          "nodes": 70,
+          "candidates": 11,
+          "fallback": false
+        },
+        {
+          "ms": 1.821030999999948,
+          "nodes": 30,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 2.8413809999999557,
+          "nodes": 70,
+          "candidates": 8,
+          "fallback": false
+        },
+        {
+          "ms": 1.095194000000106,
+          "nodes": 50,
+          "candidates": 8,
+          "fallback": false
+        },
+        {
+          "ms": 3.9155130000000327,
+          "nodes": 70,
+          "candidates": 9,
+          "fallback": false
+        },
+        {
+          "ms": 2.6556110000000217,
+          "nodes": 50,
+          "candidates": 35,
+          "fallback": false
+        },
+        {
+          "ms": 1.7485809999999447,
+          "nodes": 96,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.48083599999995386,
+          "nodes": 0,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 2.6199770000000626,
+          "nodes": 100,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.5867660000000114,
+          "nodes": 0,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.021402999999963868,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.24298699999997098,
+          "nodes": 0,
+          "candidates": 2,
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "seed": 10004,
+      "dealer": 0,
+      "advancedTeam": 1,
+      "win": true,
+      "score": 35,
+      "attackTeam": 1,
+      "bottomTaken": true,
+      "advancedBottom": true,
+      "steps": 0,
+      "hook": false,
+      "illegal": 0,
+      "failedThrows": 0,
+      "turns": 44,
+      "discardMs": null,
+      "decisions": [
+        {
+          "ms": 0.8500030000000152,
+          "nodes": 36,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.32157600000005004,
+          "nodes": 0,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.9499849999999697,
+          "nodes": 48,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.39541700000006585,
+          "nodes": 0,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.9399799999999914,
+          "nodes": 36,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.3752759999999853,
+          "nodes": 0,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.014702000000056614,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.3030979999999772,
+          "nodes": 0,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 1.359222999999929,
+          "nodes": 70,
+          "candidates": 9,
+          "fallback": false
+        },
+        {
+          "ms": 0.7238239999999223,
+          "nodes": 30,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 1.5172919999999976,
+          "nodes": 70,
+          "candidates": 8,
+          "fallback": false
+        },
+        {
+          "ms": 0.5170409999999492,
+          "nodes": 20,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.01365099999998165,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.22542999999996027,
+          "nodes": 0,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.8829039999999395,
+          "nodes": 70,
+          "candidates": 5,
+          "fallback": false
+        },
+        {
+          "ms": 0.015182999999979074,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.7470689999998967,
+          "nodes": 96,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.39772100000004684,
+          "nodes": 0,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.9929899999999634,
+          "nodes": 96,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 1.6370620000000145,
+          "nodes": 96,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.36750500000005104,
+          "nodes": 44,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.1606729999999743,
+          "nodes": 0,
+          "candidates": 2,
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "seed": 10004,
+      "dealer": 1,
+      "advancedTeam": 0,
+      "win": true,
+      "score": 45,
+      "attackTeam": 0,
+      "bottomTaken": true,
+      "advancedBottom": true,
+      "steps": 1,
+      "hook": false,
+      "illegal": 0,
+      "failedThrows": 0,
+      "turns": 44,
+      "discardMs": null,
+      "decisions": [
+        {
+          "ms": 0.8734289999999874,
+          "nodes": 36,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.28976799999998093,
+          "nodes": 0,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 1.0996410000000196,
+          "nodes": 48,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.31147999999996046,
+          "nodes": 0,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.6963719999999967,
+          "nodes": 36,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.3026670000000422,
+          "nodes": 0,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.01287000000002081,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.29537600000003295,
+          "nodes": 0,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 1.5182829999999967,
+          "nodes": 70,
+          "candidates": 9,
+          "fallback": false
+        },
+        {
+          "ms": 0.6045030000000224,
+          "nodes": 30,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 1.3393730000000232,
+          "nodes": 70,
+          "candidates": 7,
+          "fallback": false
+        },
+        {
+          "ms": 0.6105720000000474,
+          "nodes": 30,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 1.1533719999999903,
+          "nodes": 70,
+          "candidates": 6,
+          "fallback": false
+        },
+        {
+          "ms": 0.7187750000000506,
+          "nodes": 50,
+          "candidates": 6,
+          "fallback": false
+        },
+        {
+          "ms": 0.013821000000007189,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.3111900000000105,
+          "nodes": 0,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 1.0385479999999916,
+          "nodes": 96,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.6373930000000883,
+          "nodes": 96,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.8238139999999703,
+          "nodes": 96,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 1.4946570000000747,
+          "nodes": 79,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.016734999999926004,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.13185900000007678,
+          "nodes": 0,
+          "candidates": 2,
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "seed": 10004,
+      "dealer": 1,
+      "advancedTeam": 1,
+      "win": true,
+      "score": 25,
+      "attackTeam": 0,
+      "bottomTaken": false,
+      "advancedBottom": true,
+      "steps": 1,
+      "hook": false,
+      "illegal": 0,
+      "failedThrows": 0,
+      "turns": 44,
+      "discardMs": 1.2125409999999874,
+      "decisions": [
+        {
+          "ms": 1.5378630000000157,
+          "nodes": 70,
+          "candidates": 12,
+          "fallback": false
+        },
+        {
+          "ms": 0.609260000000063,
+          "nodes": 20,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.015572999999903914,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.5160090000000537,
+          "nodes": 0,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.7402080000000524,
+          "nodes": 36,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.29058900000006815,
+          "nodes": 0,
+          "candidates": 10,
+          "fallback": false
+        },
+        {
+          "ms": 1.388928000000078,
+          "nodes": 70,
+          "candidates": 11,
+          "fallback": false
+        },
+        {
+          "ms": 1.2836790000000065,
+          "nodes": 50,
+          "candidates": 9,
+          "fallback": false
+        },
+        {
+          "ms": 0.898097000000007,
+          "nodes": 60,
+          "candidates": 8,
+          "fallback": false
+        },
+        {
+          "ms": 0.01577400000007856,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 1.0813829999999598,
+          "nodes": 70,
+          "candidates": 7,
+          "fallback": false
+        },
+        {
+          "ms": 1.113591999999926,
+          "nodes": 50,
+          "candidates": 7,
+          "fallback": false
+        },
+        {
+          "ms": 0.8781770000000506,
+          "nodes": 70,
+          "candidates": 6,
+          "fallback": false
+        },
+        {
+          "ms": 0.6035110000000259,
+          "nodes": 50,
+          "candidates": 6,
+          "fallback": false
+        },
+        {
+          "ms": 0.8453269999999975,
+          "nodes": 70,
+          "candidates": 5,
+          "fallback": false
+        },
+        {
+          "ms": 1.8463380000000598,
+          "nodes": 50,
+          "candidates": 5,
+          "fallback": false
+        },
+        {
+          "ms": 0.7002670000000535,
+          "nodes": 96,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.014952999999991334,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.5848439999999755,
+          "nodes": 96,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.2151450000000068,
+          "nodes": 0,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.36692400000004,
+          "nodes": 52,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.2792110000000321,
+          "nodes": 28,
+          "candidates": 2,
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "seed": 10005,
+      "dealer": 0,
+      "advancedTeam": 0,
+      "win": true,
+      "score": 25,
+      "attackTeam": 1,
+      "bottomTaken": false,
+      "advancedBottom": true,
+      "steps": 1,
+      "hook": false,
+      "illegal": 0,
+      "failedThrows": 0,
+      "turns": 44,
+      "discardMs": 0.9952529999999342,
+      "decisions": [
+        {
+          "ms": 1.9185079999999743,
+          "nodes": 70,
+          "candidates": 12,
+          "fallback": false
+        },
+        {
+          "ms": 0.5933259999999336,
+          "nodes": 20,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 1.408046000000013,
+          "nodes": 70,
+          "candidates": 11,
+          "fallback": false
+        },
+        {
+          "ms": 1.120783000000074,
+          "nodes": 30,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.7069970000000012,
+          "nodes": 24,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.2801729999999907,
+          "nodes": 0,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.5094189999999799,
+          "nodes": 24,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.40819599999997536,
+          "nodes": 0,
+          "candidates": 9,
+          "fallback": false
+        },
+        {
+          "ms": 1.0250480000000834,
+          "nodes": 48,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.2848500000000058,
+          "nodes": 0,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.9967259999999669,
+          "nodes": 70,
+          "candidates": 7,
+          "fallback": false
+        },
+        {
+          "ms": 0.014632000000005974,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.547657000000072,
+          "nodes": 36,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.177408000000014,
+          "nodes": 0,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 2.6017590000000155,
+          "nodes": 36,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.01666499999998905,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.9182160000000295,
+          "nodes": 96,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.5031699999999546,
+          "nodes": 96,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.5506920000000264,
+          "nodes": 96,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.6098210000000108,
+          "nodes": 96,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.3751469999999699,
+          "nodes": 60,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.18129399999997986,
+          "nodes": 20,
+          "candidates": 2,
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "seed": 10005,
+      "dealer": 0,
+      "advancedTeam": 1,
+      "win": true,
+      "score": 50,
+      "attackTeam": 1,
+      "bottomTaken": false,
+      "advancedBottom": false,
+      "steps": 0,
+      "hook": false,
+      "illegal": 0,
+      "failedThrows": 0,
+      "turns": 36,
+      "discardMs": null,
+      "decisions": [
+        {
+          "ms": 0.015012999999953536,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.32488100000000486,
+          "nodes": 0,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 1.6804280000000063,
+          "nodes": 70,
+          "candidates": 11,
+          "fallback": false
+        },
+        {
+          "ms": 1.1472620000000688,
+          "nodes": 50,
+          "candidates": 5,
+          "fallback": false
+        },
+        {
+          "ms": 0.8947020000000521,
+          "nodes": 48,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.015092999999978929,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 1.403850000000034,
+          "nodes": 60,
+          "candidates": 9,
+          "fallback": false
+        },
+        {
+          "ms": 0.31809100000009494,
+          "nodes": 0,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 1.178278999999975,
+          "nodes": 70,
+          "candidates": 8,
+          "fallback": false
+        },
+        {
+          "ms": 0.8588869999999815,
+          "nodes": 50,
+          "candidates": 8,
+          "fallback": false
+        },
+        {
+          "ms": 3.2844410000000153,
+          "nodes": 70,
+          "candidates": 9,
+          "fallback": false
+        },
+        {
+          "ms": 1.9857800000000907,
+          "nodes": 50,
+          "candidates": 35,
+          "fallback": false
+        },
+        {
+          "ms": 0.8019610000000057,
+          "nodes": 96,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.5834310000000187,
+          "nodes": 96,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.5619090000000142,
+          "nodes": 96,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.5209859999999935,
+          "nodes": 96,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.3582209999999577,
+          "nodes": 60,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.09494299999994382,
+          "nodes": 0,
+          "candidates": 2,
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "seed": 10005,
+      "dealer": 1,
+      "advancedTeam": 0,
+      "win": true,
+      "score": 65,
+      "attackTeam": 0,
+      "bottomTaken": false,
+      "advancedBottom": false,
+      "steps": 0,
+      "hook": false,
+      "illegal": 0,
+      "failedThrows": 0,
+      "turns": 44,
+      "discardMs": null,
+      "decisions": [
+        {
+          "ms": 0.01568299999996725,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.5627999999999247,
+          "nodes": 0,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 1.5390449999999873,
+          "nodes": 70,
+          "candidates": 11,
+          "fallback": false
+        },
+        {
+          "ms": 0.8175850000000082,
+          "nodes": 50,
+          "candidates": 11,
+          "fallback": false
+        },
+        {
+          "ms": 1.7173830000000407,
+          "nodes": 70,
+          "candidates": 10,
+          "fallback": false
+        },
+        {
+          "ms": 0.015242999999941276,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 1.148945000000026,
+          "nodes": 70,
+          "candidates": 9,
+          "fallback": false
+        },
+        {
+          "ms": 0.8899139999999761,
+          "nodes": 40,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 1.306212999999957,
+          "nodes": 60,
+          "candidates": 8,
+          "fallback": false
+        },
+        {
+          "ms": 0.33392400000002453,
+          "nodes": 0,
+          "candidates": 8,
+          "fallback": false
+        },
+        {
+          "ms": 2.1372179999999616,
+          "nodes": 70,
+          "candidates": 7,
+          "fallback": false
+        },
+        {
+          "ms": 0.785035999999991,
+          "nodes": 50,
+          "candidates": 7,
+          "fallback": false
+        },
+        {
+          "ms": 0.8750109999999722,
+          "nodes": 24,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.22744399999999132,
+          "nodes": 0,
+          "candidates": 6,
+          "fallback": false
+        },
+        {
+          "ms": 1.3796029999999746,
+          "nodes": 70,
+          "candidates": 5,
+          "fallback": false
+        },
+        {
+          "ms": 0.5717639999999165,
+          "nodes": 40,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.8433740000000398,
+          "nodes": 96,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.17898000000002412,
+          "nodes": 0,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.5766110000000708,
+          "nodes": 96,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.8630430000000615,
+          "nodes": 100,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.4891779999999244,
+          "nodes": 89,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.2513099999999895,
+          "nodes": 36,
+          "candidates": 2,
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "seed": 10005,
+      "dealer": 1,
+      "advancedTeam": 1,
+      "win": true,
+      "score": 25,
+      "attackTeam": 0,
+      "bottomTaken": false,
+      "advancedBottom": true,
+      "steps": 1,
+      "hook": false,
+      "illegal": 0,
+      "failedThrows": 0,
+      "turns": 44,
+      "discardMs": 1.029474999999934,
+      "decisions": [
+        {
+          "ms": 1.5345980000000736,
+          "nodes": 70,
+          "candidates": 12,
+          "fallback": false
+        },
+        {
+          "ms": 0.856223,
+          "nodes": 20,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 1.4881669999999758,
+          "nodes": 70,
+          "candidates": 11,
+          "fallback": false
+        },
+        {
+          "ms": 0.7470180000000255,
+          "nodes": 40,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.6318750000000364,
+          "nodes": 24,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 1.6543689999999742,
+          "nodes": 0,
+          "candidates": 10,
+          "fallback": false
+        },
+        {
+          "ms": 0.7993880000000217,
+          "nodes": 48,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.3725130000000263,
+          "nodes": 0,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 1.195705000000089,
+          "nodes": 70,
+          "candidates": 8,
+          "fallback": false
+        },
+        {
+          "ms": 0.5642320000000609,
+          "nodes": 30,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.817814999999996,
+          "nodes": 48,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.5514530000000377,
+          "nodes": 0,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.4923639999999523,
+          "nodes": 24,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.18654100000003382,
+          "nodes": 0,
+          "candidates": 6,
+          "fallback": false
+        },
+        {
+          "ms": 0.8907050000000254,
+          "nodes": 70,
+          "candidates": 5,
+          "fallback": false
+        },
+        {
+          "ms": 0.49239399999999023,
+          "nodes": 30,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.9771359999999731,
+          "nodes": 96,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.8159220000000005,
+          "nodes": 100,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.5703610000000481,
+          "nodes": 96,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.05225900000004913,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.3444400000000769,
+          "nodes": 61,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.24649299999998675,
+          "nodes": 36,
+          "candidates": 2,
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "seed": 10006,
+      "dealer": 0,
+      "advancedTeam": 0,
+      "win": true,
+      "score": 20,
+      "attackTeam": 1,
+      "bottomTaken": false,
+      "advancedBottom": true,
+      "steps": 1,
+      "hook": false,
+      "illegal": 0,
+      "failedThrows": 0,
+      "turns": 36,
+      "discardMs": 0.9689329999999927,
+      "decisions": [
+        {
+          "ms": 2.012258999999972,
+          "nodes": 70,
+          "candidates": 12,
+          "fallback": false
+        },
+        {
+          "ms": 0.5079369999999699,
+          "nodes": 20,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 1.6914039999999204,
+          "nodes": 60,
+          "candidates": 165,
+          "fallback": false
+        },
+        {
+          "ms": 0.6713439999999764,
+          "nodes": 0,
+          "candidates": 9,
+          "fallback": false
+        },
+        {
+          "ms": 1.2377199999999675,
+          "nodes": 70,
+          "candidates": 8,
+          "fallback": false
+        },
+        {
+          "ms": 0.6923360000000685,
+          "nodes": 50,
+          "candidates": 8,
+          "fallback": false
+        },
+        {
+          "ms": 0.7924470000000383,
+          "nodes": 24,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.23719900000003236,
+          "nodes": 0,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 1.140382000000045,
+          "nodes": 70,
+          "candidates": 6,
+          "fallback": false
+        },
+        {
+          "ms": 0.5858650000000125,
+          "nodes": 30,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.8073499999999285,
+          "nodes": 70,
+          "candidates": 5,
+          "fallback": false
+        },
+        {
+          "ms": 0.018517999999971835,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 1.1544740000000502,
+          "nodes": 96,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.29411400000003596,
+          "nodes": 0,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.8391269999999622,
+          "nodes": 96,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.18566999999995915,
+          "nodes": 0,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.3530830000000833,
+          "nodes": 40,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.412413000000015,
+          "nodes": 0,
+          "candidates": 2,
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "seed": 10006,
+      "dealer": 0,
+      "advancedTeam": 1,
+      "win": true,
+      "score": 50,
+      "attackTeam": 1,
+      "bottomTaken": true,
+      "advancedBottom": true,
+      "steps": 1,
+      "hook": false,
+      "illegal": 0,
+      "failedThrows": 0,
+      "turns": 36,
+      "discardMs": null,
+      "decisions": [
+        {
+          "ms": 1.1387190000000373,
+          "nodes": 48,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.4033789999999726,
+          "nodes": 0,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.8134779999999182,
+          "nodes": 36,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.01564300000006824,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 1.0293439999999237,
+          "nodes": 36,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.4900400000000218,
+          "nodes": 0,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.01878799999997227,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.3615660000000389,
+          "nodes": 0,
+          "candidates": 36,
+          "fallback": false
+        },
+        {
+          "ms": 1.254754999999932,
+          "nodes": 70,
+          "candidates": 8,
+          "fallback": false
+        },
+        {
+          "ms": 0.42353000000002794,
+          "nodes": 20,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 1.2266819999999825,
+          "nodes": 60,
+          "candidates": 6,
+          "fallback": false
+        },
+        {
+          "ms": 0.3145449999999528,
+          "nodes": 0,
+          "candidates": 6,
+          "fallback": false
+        },
+        {
+          "ms": 0.9049469999999928,
+          "nodes": 70,
+          "candidates": 5,
+          "fallback": false
+        },
+        {
+          "ms": 0.4963900000000194,
+          "nodes": 40,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.7323659999999563,
+          "nodes": 100,
+          "candidates": 5,
+          "fallback": false
+        },
+        {
+          "ms": 0.7195159999999987,
+          "nodes": 96,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.23031800000001112,
+          "nodes": 24,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.09820799999999963,
+          "nodes": 0,
+          "candidates": 2,
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "seed": 10006,
+      "dealer": 1,
+      "advancedTeam": 0,
+      "win": true,
+      "score": 40,
+      "attackTeam": 0,
+      "bottomTaken": true,
+      "advancedBottom": true,
+      "steps": 1,
+      "hook": false,
+      "illegal": 0,
+      "failedThrows": 0,
+      "turns": 40,
+      "discardMs": null,
+      "decisions": [
+        {
+          "ms": 1.3159070000000384,
+          "nodes": 48,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.26885600000002796,
+          "nodes": 0,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.6800269999999955,
+          "nodes": 36,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.013761000000044987,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 1.0963560000000143,
+          "nodes": 36,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.2989509999999882,
+          "nodes": 0,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 1.7562130000000025,
+          "nodes": 70,
+          "candidates": 10,
+          "fallback": false
+        },
+        {
+          "ms": 0.6983539999999948,
+          "nodes": 20,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.01629400000001624,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.6510540000000447,
+          "nodes": 0,
+          "candidates": 28,
+          "fallback": false
+        },
+        {
+          "ms": 2.2725920000000315,
+          "nodes": 70,
+          "candidates": 7,
+          "fallback": false
+        },
+        {
+          "ms": 0.015824000000066007,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.9062890000000152,
+          "nodes": 60,
+          "candidates": 5,
+          "fallback": false
+        },
+        {
+          "ms": 0.30520099999989725,
+          "nodes": 0,
+          "candidates": 5,
+          "fallback": false
+        },
+        {
+          "ms": 0.014673000000016145,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.18590000000006057,
+          "nodes": 0,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.6778440000000501,
+          "nodes": 100,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.33435500000007323,
+          "nodes": 0,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.9542010000000118,
+          "nodes": 100,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.2386500000000069,
+          "nodes": 36,
+          "candidates": 2,
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "seed": 10006,
+      "dealer": 1,
+      "advancedTeam": 1,
+      "win": true,
+      "score": 15,
+      "attackTeam": 0,
+      "bottomTaken": false,
+      "advancedBottom": true,
+      "steps": 2,
+      "hook": false,
+      "illegal": 0,
+      "failedThrows": 0,
+      "turns": 28,
+      "discardMs": 1.6081080000000156,
+      "decisions": [
+        {
+          "ms": 1.976835000000051,
+          "nodes": 70,
+          "candidates": 12,
+          "fallback": false
+        },
+        {
+          "ms": 1.0155730000000176,
+          "nodes": 50,
+          "candidates": 5,
+          "fallback": false
+        },
+        {
+          "ms": 2.669712000000004,
+          "nodes": 60,
+          "candidates": 165,
+          "fallback": false
+        },
+        {
+          "ms": 0.30238599999995586,
+          "nodes": 0,
+          "candidates": 9,
+          "fallback": false
+        },
+        {
+          "ms": 1.6138880000000881,
+          "nodes": 70,
+          "candidates": 8,
+          "fallback": false
+        },
+        {
+          "ms": 0.02555799999993269,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 2.497942999999964,
+          "nodes": 60,
+          "candidates": 15,
+          "fallback": false
+        },
+        {
+          "ms": 0.2537730000000238,
+          "nodes": 0,
+          "candidates": 35,
+          "fallback": false
+        },
+        {
+          "ms": 1.374435999999946,
+          "nodes": 96,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 1.0827450000000454,
+          "nodes": 100,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.6641530000000557,
+          "nodes": 96,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.19140900000002148,
+          "nodes": 0,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.7477689999999484,
+          "nodes": 68,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.027891999999951622,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "seed": 10007,
+      "dealer": 0,
+      "advancedTeam": 0,
+      "win": true,
+      "score": 30,
+      "attackTeam": 1,
+      "bottomTaken": false,
+      "advancedBottom": true,
+      "steps": 1,
+      "hook": false,
+      "illegal": 0,
+      "failedThrows": 0,
+      "turns": 36,
+      "discardMs": 1.0347419999999374,
+      "decisions": [
+        {
+          "ms": 1.7262080000000424,
+          "nodes": 70,
+          "candidates": 12,
+          "fallback": false
+        },
+        {
+          "ms": 0.5205969999999525,
+          "nodes": 20,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 1.8968240000000378,
+          "nodes": 70,
+          "candidates": 11,
+          "fallback": false
+        },
+        {
+          "ms": 0.01527299999997922,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.6591450000000805,
+          "nodes": 24,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.3375900000000911,
+          "nodes": 0,
+          "candidates": 7,
+          "fallback": false
+        },
+        {
+          "ms": 0.017926999999986037,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.5478769999999713,
+          "nodes": 0,
+          "candidates": 6,
+          "fallback": false
+        },
+        {
+          "ms": 1.479795000000081,
+          "nodes": 60,
+          "candidates": 8,
+          "fallback": false
+        },
+        {
+          "ms": 0.2664120000000594,
+          "nodes": 0,
+          "candidates": 5,
+          "fallback": false
+        },
+        {
+          "ms": 0.7362620000000106,
+          "nodes": 36,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.23451399999999012,
+          "nodes": 0,
+          "candidates": 7,
+          "fallback": false
+        },
+        {
+          "ms": 1.3133430000000317,
+          "nodes": 70,
+          "candidates": 9,
+          "fallback": false
+        },
+        {
+          "ms": 1.251480000000015,
+          "nodes": 50,
+          "candidates": 15,
+          "fallback": false
+        },
+        {
+          "ms": 0.8719969999999648,
+          "nodes": 100,
+          "candidates": 6,
+          "fallback": false
+        },
+        {
+          "ms": 0.5271159999999782,
+          "nodes": 96,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.6393050000000358,
+          "nodes": 96,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.5569719999999734,
+          "nodes": 78,
+          "candidates": 3,
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "seed": 10007,
+      "dealer": 0,
+      "advancedTeam": 1,
+      "win": true,
+      "score": 30,
+      "attackTeam": 1,
+      "bottomTaken": true,
+      "advancedBottom": true,
+      "steps": 0,
+      "hook": false,
+      "illegal": 0,
+      "failedThrows": 0,
+      "turns": 44,
+      "discardMs": null,
+      "decisions": [
+        {
+          "ms": 0.6789150000000745,
+          "nodes": 24,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.6934780000000274,
+          "nodes": 0,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.014271000000007916,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.012518000000000029,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 1.4134450000000243,
+          "nodes": 70,
+          "candidates": 10,
+          "fallback": false
+        },
+        {
+          "ms": 0.6252339999999776,
+          "nodes": 30,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 1.583601999999928,
+          "nodes": 60,
+          "candidates": 9,
+          "fallback": false
+        },
+        {
+          "ms": 0.29100900000003094,
+          "nodes": 0,
+          "candidates": 9,
+          "fallback": false
+        },
+        {
+          "ms": 1.2349850000000515,
+          "nodes": 70,
+          "candidates": 8,
+          "fallback": false
+        },
+        {
+          "ms": 0.014190999999982523,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 1.129666000000043,
+          "nodes": 60,
+          "candidates": 7,
+          "fallback": false
+        },
+        {
+          "ms": 0.01744599999994989,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 1.5097610000000259,
+          "nodes": 70,
+          "candidates": 7,
+          "fallback": false
+        },
+        {
+          "ms": 0.5588040000000092,
+          "nodes": 30,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.8471200000000181,
+          "nodes": 48,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.6804469999999583,
+          "nodes": 0,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.8603389999999536,
+          "nodes": 96,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.015072000000031949,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.8373049999999012,
+          "nodes": 96,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.5100999999999658,
+          "nodes": 0,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 2.562960999999973,
+          "nodes": 72,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.02111200000001645,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "seed": 10007,
+      "dealer": 1,
+      "advancedTeam": 0,
+      "win": true,
+      "score": 40,
+      "attackTeam": 0,
+      "bottomTaken": false,
+      "advancedBottom": false,
+      "steps": 0,
+      "hook": false,
+      "illegal": 0,
+      "failedThrows": 0,
+      "turns": 40,
+      "discardMs": null,
+      "decisions": [
+        {
+          "ms": 2.2032369999999446,
+          "nodes": 24,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.5161500000000387,
+          "nodes": 0,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.18804400000010446,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.013199999999983447,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 2.0277320000000145,
+          "nodes": 70,
+          "candidates": 11,
+          "fallback": false
+        },
+        {
+          "ms": 1.1636270000000195,
+          "nodes": 50,
+          "candidates": 6,
+          "fallback": false
+        },
+        {
+          "ms": 1.9897949999999582,
+          "nodes": 70,
+          "candidates": 8,
+          "fallback": false
+        },
+        {
+          "ms": 0.5137449999999717,
+          "nodes": 20,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 1.618154000000004,
+          "nodes": 70,
+          "candidates": 7,
+          "fallback": false
+        },
+        {
+          "ms": 0.4402549999999792,
+          "nodes": 20,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.9237150000000156,
+          "nodes": 70,
+          "candidates": 6,
+          "fallback": false
+        },
+        {
+          "ms": 0.4779519999999593,
+          "nodes": 30,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.012779000000023188,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.011608000000023821,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.9298039999999901,
+          "nodes": 96,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.18024199999990742,
+          "nodes": 0,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.6450240000000349,
+          "nodes": 96,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.015332999999941421,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.31023900000002413,
+          "nodes": 52,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 0.09710600000005343,
+          "nodes": 0,
+          "candidates": 2,
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "seed": 10007,
+      "dealer": 1,
+      "advancedTeam": 1,
+      "win": true,
+      "score": 35,
+      "attackTeam": 0,
+      "bottomTaken": false,
+      "advancedBottom": true,
+      "steps": 1,
+      "hook": false,
+      "illegal": 0,
+      "failedThrows": 0,
+      "turns": 40,
+      "discardMs": 0.909844000000021,
+      "decisions": [
+        {
+          "ms": 1.8740199999999732,
+          "nodes": 70,
+          "candidates": 12,
+          "fallback": false
+        },
+        {
+          "ms": 0.7437529999999697,
+          "nodes": 20,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 1.134033000000045,
+          "nodes": 60,
+          "candidates": 11,
+          "fallback": false
+        },
+        {
+          "ms": 0.3163080000000491,
+          "nodes": 0,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 1.6695110000000568,
+          "nodes": 70,
+          "candidates": 10,
+          "fallback": false
+        },
+        {
+          "ms": 0.5453840000000127,
+          "nodes": 20,
+          "candidates": 2,
+          "fallback": false
+        },
+        {
+          "ms": 1.325811999999928,
+          "nodes": 70,
+          "candidates": 9,
+          "fallback": false
+        },
+        {
+          "ms": 0.013190000000008695,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.012017999999898166,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        },
+        {
+          "ms": 0.38140599999996994,
+          "nodes": 0,
+          "candidates": 5,
+          "fallback": false
+        },
+        {
+          "ms": 0.9932199999999511,
+          "nodes": 60,
+          "candidates": 7,
+          "fallback": false
+        },
+        {
+          "ms": 0.2450099999999793,
+          "nodes": 0,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.7127669999999853,
+          "nodes": 60,
+          "candidates": 6,
+          "fallback": false
+        },
+        {
+          "ms": 0.2134320000000116,
+          "nodes": 0,
+          "candidates": 3,
+          "fallback": false
+        },
+        {
+          "ms": 0.5861850000000004,
+          "nodes": 48,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.19184999999993124,
+          "nodes": 0,
+          "candidates": 5,
+          "fallback": false
+        },
+        {
+          "ms": 0.8400389999999334,
+          "nodes": 100,
+          "candidates": 6,
+          "fallback": false
+        },
+        {
+          "ms": 1.124227000000019,
+          "nodes": 96,
+          "candidates": 4,
+          "fallback": false
+        },
+        {
+          "ms": 0.5087690000000293,
+          "nodes": 86,
+          "candidates": 5,
+          "fallback": false
+        },
+        {
+          "ms": 0.013770000000022264,
+          "nodes": 0,
+          "candidates": 1,
+          "fallback": false
+        }
+      ]
+    }
+  ]
+}

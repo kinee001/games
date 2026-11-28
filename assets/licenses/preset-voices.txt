@@ -1,0 +1,6 @@
+Preset Mandarin speech for 升级小馆.
+Generated using Microsoft zh-CN-XiaoxiaoNeural (chat) and zh-CN-YunxiNeural (card calls).
+Dialogue texts: shared/table-messages.json and shared/table-audio.json.
+No samples or voice recordings from other games are used.
+Static MP3 clips are served by this site; no speech service is called during play.
+Generation and normalization script: scripts/generate-voices.py.

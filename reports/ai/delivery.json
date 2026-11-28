@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-28",
+  "siteUrl": "https://shengji-friends-table.stoutbike4.chatgpt.site",
+  "siteVersion": 20,
+  "deploymentStatus": "succeeded",
+  "deploymentId": "appgdep_6b0b26b64bc081919cac883c108a5b62",
+  "sourceCommit": "4d39cf5fe5af92d3978c75e2cdbecd68f0280d33",
+  "policyHash": "4a3e3e96fdaa7d94f56e9136585c6f5b09ac619c9121ff06b0688ec180f7cac3",
+  "testsPassed": 111,
+  "aiTestsPassed": 16,
+  "githubActionsRun": 46178168997,
+  "githubActionsConclusion": "success",
+  "browserChecks": [
+    "settings save",
+    "mid-game difficulty locked",
+    "full game",
+    "automatic last cards",
+    "settlement",
+    "next game through fourth trick",
+    "landscape and adaptive modes",
+    "reload and continue",
+    "trump accessibility labels"
+  ],
+  "limitations": [
+    "No physical iOS/Android device test",
+    "No production capacity or Cloudflare CPU-quota guarantee",
+    "Parameter learning improvement not statistically established"
+  ],
+  "rollbackTag": "ai-baseline-v18"
+}

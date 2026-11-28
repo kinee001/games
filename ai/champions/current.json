@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "source": "synthetic-evolution-and-independent-selection",
+  "name": "generation-3",
+  "weights": {
+    "control": 1.3581285357882609,
+    "points": 0.7713460233979412,
+    "void": 1.2160819182617661,
+    "bottom": 3,
+    "partner": 0.916828977225956,
+    "draw": 0.5682312868861245,
+    "discardPoints": 1.2246251387855798,
+    "risk": 1.340991951740726,
+    "hook": 1.6310197281897705
+  },
+  "validationSeedRange": [
+    30000,
+    30015
+  ],
+  "heldoutSeedsUsed": false,
+  "weightsHash": "c1bf1511fe9e90b17db94e3f7c49fa8115f17081a51daf6f0e6f94f7fa4dc633"
+}

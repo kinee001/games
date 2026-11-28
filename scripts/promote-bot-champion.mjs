@@ -1,0 +1,20 @@
+import {readFile,writeFile,rename,mkdir} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {sourceIdentity} from './evaluate-bots.mjs';
+import {parseArgs} from './simulate.mjs';
+// Promotion is explicit and local. Training never overwrites a shipped policy or deploys a site.
+const a=parseArgs(process.argv.slice(2));
+if(!a.candidate||!a.report||!a.baseline)throw new Error('Required: --candidate FILE --report FILE --baseline FILE');
+const candidate=JSON.parse(await readFile(a.candidate)),report=JSON.parse(await readFile(a.report)),baseline=JSON.parse(await readFile(a.baseline));
+const identity=await sourceIdentity(),hash=createHash('sha256').update(JSON.stringify(report.testedWeights)).digest('hex');
+if(report.weightsHash!==hash||!candidate.weights||Object.entries(candidate.weights).some(([k,v])=>v!==report.testedWeights?.[k]))throw new Error('Report does not identify these exact candidate weights');
+if(report.sourceHash!==identity.sourceHash||baseline.sourceHash!==identity.sourceHash)throw new Error('Policy code changed since evaluation; evaluate both again');
+for(const key of ['startSeed','difficulty','opponent','protocol','fixedTrump'])if(JSON.stringify(report[key])!==JSON.stringify(baseline[key]))throw new Error('Evaluation protocols differ: '+key);
+const r=report.summary,b=baseline.summary;
+if(!r||!b||r.games<128||r.games!==b.games||r.illegal||r.failedThrows||report.opponent!=='legacy'||r.winRate<.55||r.winRate<b.winRate||r.decisionMs.p95>8)throw new Error('Candidate fails promotion gate (128+ matched games, >=55%, no regression/illegal throws, p95 <=8ms)');
+await mkdir('ai/champions',{recursive:true});
+const previous=await readFile('ai/champions/current.json');
+await writeFile('ai/champions/previous.json',previous);
+await writeFile('ai/champions/current.json.tmp',JSON.stringify({version:1,source:'explicit-tested-promotion',weights:report.testedWeights,weightsHash:hash,evaluation:{report:a.report,baseline:a.baseline,summary:r}},null,2)+'\n');
+await rename('ai/champions/current.json.tmp','ai/champions/current.json');
+console.log('Promoted locally; run npm test, review, commit and deploy separately.');

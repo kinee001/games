@@ -1,0 +1,9 @@
+{
+  "method": "Paired 64-deck bootstrap, 4000 resamples; this comparison did not select or tune weights.",
+  "winRateDifference": 0.0234375,
+  "pairedBootstrap95": [
+    -0.01171875,
+    0.060546875
+  ],
+  "syntheticOnly": true
+}

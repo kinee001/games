@@ -21,3 +21,10 @@ test('all 1–12 played cards fit their own seat grids without scrolling or over
 
 test('cross-suit selection can build a same-rank dun without enabling mixed-rank throws',()=>{const {context}=harness();const result=vm.runInContext(`(()=>{state={phase:'play',seat:0,g:{hand:['S7','H7','C7','D7','S8'],turn:0,level:2,trump:'H',followCount:0,trick:[]}};return {pair:canCombineLead(['S7','H7']),quad:canCombineLead(['S7','H7','C7','D7']),mixed:canCombineLead(['S7','H7','S8']),error:selectionError('play',{cards:['S7','H7','C7','D7']})};})()`,context);assert.equal(result.pair,true);assert.equal(result.quad,true);assert.equal(result.mixed,false);assert.equal(result.error,null);});
 test('following a dun validates physical suits instead of trump categories',()=>{const {context}=harness();const result=vm.runInContext(`(()=>{state={phase:'play',seat:1,g:{hand:['S3','H3','C3','D3','S4'],turn:1,level:2,trump:'H',followCount:4,trick:[{seat:0,cards:['S7','H7','C7','D7']}]}};return {valid:selectionError('play',{cards:['S3','H3','C3','D3']}),bad:selectionError('play',{cards:['S3','S4','H3','C3']})};})()`,context);assert.equal(result.valid,null);assert.match(result.bad.message,/跟墩/);});
+
+test('difficulty selector shows the shared setting and only permits the host between rounds',()=>{
+ const {context,elements}=harness();vm.runInContext("state={phase:'lobby',isHost:true,botDifficulty:'master'};renderBotDifficulty()",context);
+ let markup=elements.get('botDifficultyChoices').innerHTML;assert.match(markup,/data-difficulty="master" aria-pressed="true"/);assert.doesNotMatch(markup,/disabled/);
+ vm.runInContext("state.phase='play';renderBotDifficulty()",context);assert.equal((elements.get('botDifficultyChoices').innerHTML.match(/disabled/g)||[]).length,3);
+ vm.runInContext("state.phase='lobby';state.isHost=false;renderBotDifficulty()",context);assert.equal((elements.get('botDifficultyChoices').innerHTML.match(/disabled/g)||[]).length,3);
+});

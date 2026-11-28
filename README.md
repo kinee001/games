@@ -54,9 +54,10 @@ Cloudflare Worker 为权威规则服务器；R2 BUCKET 保存房间，ETag 条�
 
 ## 开发与验证
 
-Node 22+，无第三方依赖：
+Node 22+；esbuild 仅在构建时使用，线上没有新增第三方运行时依赖：
 
 ```
+npm ci --ignore-scripts
 npm run build
 npm test
 ```
@@ -112,7 +113,7 @@ node tests/client.test.mjs
 
 ## 本地快速启动
 
-安装 Node.js 22 或更高版本，在代码目录运行 `npm run dev`，打开终端显示的本地地址。`npm test` 会先构建再运行检查。
+安装 Node.js 22 或更高版本，在代码目录先运行 `npm ci --ignore-scripts`，再运行 `npm run dev`，打开终端显示的本地地址。`npm test` 会先构建再运行检查。
 
 ## 项目文件
 
@@ -130,3 +131,9 @@ node tests/client.test.mjs
 
 线上 Worker 需要名为 `BUCKET` 的 Cloudflare R2 绑定来存储房间；本地开发服务器已提供内存替代实现。`.openai/hosting.json` 中的项目标识对应当前在线站点，迁移到独立托管服务时应使用目标环境的部署配置。
 
+
+## 新版电脑 AI
+
+房主可在牌桌设置中选择普通、高手、大师，开局后锁定。默认高手使用公开信息约束采样、队友战术和有预算搜索；原策略完整保留作对照。独立 512 局测试中，高手对原版胜率 67.19%，非法出牌 0 次；该结果不代表对真人的胜率。
+
+[AI 架构、训练命令、真实测试报告、59 项清单与回滚](docs/AI.md)；[交付与部署记录](docs/AI-DELIVERY.md)。离线训练只使用合成牌局，不调用付费接口，不会自动覆盖线上参数。

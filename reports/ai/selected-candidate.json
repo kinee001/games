@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "source": "synthetic-evolution-and-independent-selection",
+  "name": "generation-3",
+  "weights": {
+    "control": 1.3581285357882609,
+    "points": 0.7713460233979412,
+    "void": 1.2160819182617661,
+    "bottom": 3,
+    "partner": 0.916828977225956,
+    "draw": 0.5682312868861245,
+    "discardPoints": 1.2246251387855798,
+    "risk": 1.340991951740726,
+    "hook": 1.6310197281897705
+  },
+  "fitness": 0.60015625,
+  "summary": [
+    {
+      "games": 64,
+      "seeds": 16,
+      "wins": 38,
+      "winRate": 0.59375,
+      "cluster95": [
+        0.505697577167538,
+        0.681802422832462
+      ],
+      "attackerWinRate": 0.9375,
+      "defenderWinRate": 0.25,
+      "meanIdleScore": 44.6875,
+      "bottomControlRate": 0.609375,
+      "meanLevelGain": 0.328125,
+      "illegal": 0,
+      "failedThrows": 0,
+      "decisionMs": {
+        "median": 0.1810139999997773,
+        "p95": 0.5655839999999444,
+        "p99": 1.0847679999997126,
+        "max": 7.078220999999758
+      },
+      "discardMs": {
+        "p95": 1.8017310000004727,
+        "max": 2.01299999999992
+      },
+      "searchNodesMax": 0,
+      "fallbacks": 0
+    },
+    {
+      "games": 64,
+      "seeds": 16,
+      "wins": 37,
+      "winRate": 0.578125,
+      "cluster95": [
+        0.5043702332048972,
+        0.6518797667951028
+      ],
+      "attackerWinRate": 0.84375,
+      "defenderWinRate": 0.3125,
+      "meanIdleScore": 39.609375,
+      "bottomControlRate": 0.671875,
+      "meanLevelGain": 0.125,
+      "illegal": 0,
+      "failedThrows": 0,
+      "decisionMs": {
+        "median": 0.16479900000013004,
+        "p95": 0.48362099999940256,
+        "p99": 0.6491110000006302,
+        "max": 0.9446470000002591
+      },
+      "discardMs": {
+        "p95": 1.1178989999989426,
+        "max": 2.0912090000001626
+      },
+      "searchNodesMax": 0,
+      "fallbacks": 0
+    },
+    {
+      "games": 64,
+      "seeds": 16,
+      "wins": 39,
+      "winRate": 0.609375,
+      "cluster95": [
+        0.5202637925585862,
+        0.6984862074414138
+      ],
+      "attackerWinRate": 0.90625,
+      "defenderWinRate": 0.3125,
+      "meanIdleScore": 41.09375,
+      "bottomControlRate": 0.65625,
+      "meanLevelGain": 0.1875,
+      "illegal": 0,
+      "failedThrows": 0,
+      "decisionMs": {
+        "median": 0.17253100000016275,
+        "p95": 0.5992449999994278,
+        "p99": 2.3467949999994744,
+        "max": 9.806092000000717
+      },
+      "discardMs": {
+        "p95": 1.521748999999545,
+        "max": 2.334256000000096
+      },
+      "searchNodesMax": 0,
+      "fallbacks": 0
+    }
+  ],
+  "validationSeedRange": [
+    30000,
+    30015
+  ],
+  "heldoutSeedsUsed": false,
+  "weightsHash": "c1bf1511fe9e90b17db94e3f7c49fa8115f17081a51daf6f0e6f94f7fa4dc633",
+  "candidates": [
+    {
+      "name": "untrained-tactical",
+      "fitness": 0.52796875,
+      "legacy": 0.53125
+    },
+    {
+      "name": "generation-0",
+      "fitness": 0.54671875,
+      "legacy": 0.546875
+    },
+    {
+      "name": "generation-1",
+      "fitness": 0.57625,
+      "legacy": 0.5625
+    },
+    {
+      "name": "generation-2",
+      "fitness": 0.57625,
+      "legacy": 0.5625
+    },
+    {
+      "name": "generation-3",
+      "fitness": 0.60015625,
+      "legacy": 0.59375
+    }
+  ]
+}

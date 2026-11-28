@@ -1,0 +1,20 @@
+{
+  "kind": "same-policy-combined-independent-evaluation",
+  "sourceHash": "4a3e3e96fdaa7d94f56e9136585c6f5b09ac619c9121ff06b0688ec180f7cac3",
+  "weightsHash": "8e9e360bf84c20c67b6abac3409b1d6eeb2a7a86287a0632be6ad330e433085d",
+  "sources": [
+    "heldout-expert.json",
+    "actions-run-46178168997/actions-current-test.json"
+  ],
+  "games": 768,
+  "seeds": 96,
+  "wins": 481,
+  "winRate": 0.6263020833333334,
+  "cluster95": [
+    0.5912206465285552,
+    0.6613835201381115
+  ],
+  "illegal": 0,
+  "failedThrows": 0,
+  "note": "Combines win/loss only across two independent seed sets and Node 24/22 environments; timings remain in separate source reports. No parameters selected using these test results."
+}

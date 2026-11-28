@@ -1,0 +1,173 @@
+{
+  "version": 1,
+  "source": "synthetic-evolution-and-independent-selection",
+  "sourceHash": "4a3e3e96fdaa7d94f56e9136585c6f5b09ac619c9121ff06b0688ec180f7cac3",
+  "legacyHash": "58b4ce644978f04f107684b00b3b5700152a4bc1eda056d281eec67470cdc4e2",
+  "name": "generation-1",
+  "weights": {
+    "control": 1.3563219405771374,
+    "points": 0.7015005846344405,
+    "void": 2.4449846664889145,
+    "bottom": 3,
+    "partner": 0.7093695496065395,
+    "draw": 0.5222383080561499,
+    "discardPoints": 0.7352883698907104,
+    "risk": 1.3308030863898297,
+    "hook": 2.7420415116473267
+  },
+  "tacticalFailures": [],
+  "fitness": 0.6696875,
+  "summary": [
+    {
+      "games": 32,
+      "seeds": 8,
+      "wins": 20,
+      "winRate": 0.625,
+      "cluster95": [
+        0.49404199146291206,
+        0.7559580085370879
+      ],
+      "attackerWinRate": 1,
+      "defenderWinRate": 0.25,
+      "meanIdleScore": 47.1875,
+      "bottomControlRate": 0.6875,
+      "meanLevelGain": 0.46875,
+      "illegal": 0,
+      "failedThrows": 0,
+      "decisionMs": {
+        "median": 0.1785440000003291,
+        "p95": 0.4890560000003461,
+        "p99": 0.741649999999936,
+        "max": 0.8728550000000723
+      },
+      "discardMs": {
+        "p95": 1.135534000000007,
+        "max": 1.135534000000007
+      },
+      "searchNodesMax": 0,
+      "fallbacks": 0,
+      "searchCutoffs": 0,
+      "budgetFallbacks": 0
+    },
+    {
+      "games": 32,
+      "seeds": 8,
+      "wins": 23,
+      "winRate": 0.71875,
+      "cluster95": [
+        0.5741762731337399,
+        0.8633237268662601
+      ],
+      "attackerWinRate": 1,
+      "defenderWinRate": 0.4375,
+      "meanIdleScore": 42.1875,
+      "bottomControlRate": 0.90625,
+      "meanLevelGain": 0.5,
+      "illegal": 0,
+      "failedThrows": 0,
+      "decisionMs": {
+        "median": 0.17077300000028117,
+        "p95": 0.4598719999999048,
+        "p99": 0.5550929999999425,
+        "max": 0.8697610000003806
+      },
+      "discardMs": {
+        "p95": 1.2887419999997292,
+        "max": 1.2887419999997292
+      },
+      "searchNodesMax": 0,
+      "fallbacks": 0,
+      "searchCutoffs": 0,
+      "budgetFallbacks": 0
+    },
+    {
+      "games": 32,
+      "seeds": 8,
+      "wins": 21,
+      "winRate": 0.65625,
+      "cluster95": [
+        0.527354451201758,
+        0.785145548798242
+      ],
+      "attackerWinRate": 1,
+      "defenderWinRate": 0.3125,
+      "meanIdleScore": 45.46875,
+      "bottomControlRate": 0.71875,
+      "meanLevelGain": 0.375,
+      "illegal": 0,
+      "failedThrows": 0,
+      "decisionMs": {
+        "median": 0.16829900000038833,
+        "p95": 0.46059299999978975,
+        "p99": 0.548073999999815,
+        "max": 0.7738890000000538
+      },
+      "discardMs": {
+        "p95": 1.126680999999735,
+        "max": 1.126680999999735
+      },
+      "searchNodesMax": 0,
+      "fallbacks": 0,
+      "searchCutoffs": 0,
+      "budgetFallbacks": 0
+    }
+  ],
+  "validationSeedRange": [
+    30000,
+    30007
+  ],
+  "heldoutSeedsUsed": false,
+  "weightsHash": "64b8f05b44dd78f285d3a93e69b9789f8e83f2dc06a6ba40a994888ef386e63d",
+  "candidates": [
+    {
+      "name": "current-champion",
+      "fitness": 0.6609375,
+      "tacticalFailures": [],
+      "legacy": 0.625
+    },
+    {
+      "name": "untrained-tactical",
+      "fitness": 0.508125,
+      "tacticalFailures": [],
+      "legacy": 0.5625
+    },
+    {
+      "name": "generation-0",
+      "fitness": 0.6528125,
+      "tacticalFailures": [],
+      "legacy": 0.625
+    },
+    {
+      "name": "generation-1",
+      "fitness": 0.6696875,
+      "tacticalFailures": [],
+      "legacy": 0.625
+    },
+    {
+      "name": "generation-2",
+      "fitness": 0.6259375,
+      "tacticalFailures": [],
+      "legacy": 0.59375
+    },
+    {
+      "name": "generation-3",
+      "fitness": 0.6259375,
+      "tacticalFailures": [],
+      "legacy": 0.59375
+    },
+    {
+      "name": "generation-4",
+      "fitness": 0.635,
+      "tacticalFailures": [],
+      "legacy": 0.59375
+    },
+    {
+      "name": "generation-5",
+      "fitness": 0.635,
+      "tacticalFailures": [],
+      "legacy": 0.59375
+    }
+  ],
+  "deploymentStatus": "archived candidate; not promoted",
+  "runUrl": "https://github.com/kinee001/games/actions/runs/46178168997"
+}

@@ -1,0 +1,12 @@
+{
+  "id": 46226659903,
+  "url": "https://github.com/kinee001/games/actions/runs/46226659903",
+  "headSha": "ca3e130a2795891ee0dda7aa63f21fc8645beaa9",
+  "conclusion": "success",
+  "node": "22",
+  "runner": "ubuntu-latest",
+  "artifactId": 15296108696,
+  "artifactDigest": "sha256:5107293f41f133c20afed49cabff2332185dced90312d6100c72f985ab2e9e61",
+  "promotion": false,
+  "note": "Selected weights are exactly the existing frozen champion; no automatic promotion. Cloud reports remain separate from the preregistered primary evaluation."
+}

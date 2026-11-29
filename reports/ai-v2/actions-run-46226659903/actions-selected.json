@@ -1,0 +1,200 @@
+{
+  "source": "synthetic-evolution-v20-validation",
+  "version": 2,
+  "sourceHash": "89f69af348c22b5eff9da3e8253d0feae2ff728611550e58b9034d130da8e5c6",
+  "legacyHash": "58b4ce644978f04f107684b00b3b5700152a4bc1eda056d281eec67470cdc4e2",
+  "v20Hash": "0399f3476ef21301f2fb6859d26611c2caa40ba640dbcb46c753dd72279d3678",
+  "v20Tag": "ai-v1-v20",
+  "name": "current-weights",
+  "weights": {
+    "control": 1.4865601293594792,
+    "points": 0.688168880061011,
+    "void": 1.8078068347739207,
+    "bottom": 2.3548520483538637,
+    "partner": 0.7219385218138716,
+    "draw": 0.47833807247255655,
+    "discardPoints": 0.8914771726546368,
+    "risk": 1.2006150049807793,
+    "hook": 2.310178406731591
+  },
+  "tacticalFailures": [],
+  "difficulty": "expert",
+  "opponents": [
+    "v20",
+    "legacy",
+    {
+      "name": "adaptive",
+      "style": "aggressive",
+      "difficulty": "normal"
+    }
+  ],
+  "fitness": 0.695625,
+  "summary": [
+    {
+      "games": 64,
+      "seeds": 8,
+      "wins": 41,
+      "winRate": 0.640625,
+      "cluster95": [
+        0.5061337711967803,
+        0.7751162288032197
+      ],
+      "attackerWinRate": 0.5625,
+      "defenderWinRate": 0.71875,
+      "meanIdleScore": 31.328125,
+      "bottomControlRate": 0.671875,
+      "meanLevelGain": 0.25,
+      "illegal": 0,
+      "failedThrows": 0,
+      "decisionMs": {
+        "median": 0.938131999999996,
+        "p95": 3.3347989999999754,
+        "p99": 5.031217999999967,
+        "max": 5.268794000000014
+      },
+      "discardMs": {
+        "p95": 7.331417000000002,
+        "max": 11.193809000000016
+      },
+      "searchNodesMax": 600,
+      "fallbacks": 0,
+      "searchCutoffs": 17,
+      "budgetFallbacks": 2,
+      "provedClosings": 10,
+      "solvedRoots": 1926,
+      "nodeCutoffs": 6973
+    },
+    {
+      "games": 64,
+      "seeds": 8,
+      "wins": 51,
+      "winRate": 0.796875,
+      "cluster95": [
+        0.705,
+        0.88875
+      ],
+      "attackerWinRate": 0.75,
+      "defenderWinRate": 0.84375,
+      "meanIdleScore": 32.5,
+      "bottomControlRate": 0.59375,
+      "meanLevelGain": 0.46875,
+      "illegal": 0,
+      "failedThrows": 0,
+      "decisionMs": {
+        "median": 0.8058839999998781,
+        "p95": 2.841943999999785,
+        "p99": 3.772461999999905,
+        "max": 5.040055999999822
+      },
+      "discardMs": {
+        "p95": 1.4603839999999764,
+        "max": 1.7467560000000049
+      },
+      "searchNodesMax": 600,
+      "fallbacks": 0,
+      "searchCutoffs": 1,
+      "budgetFallbacks": 0,
+      "provedClosings": 4,
+      "solvedRoots": 2092,
+      "nodeCutoffs": 5448
+    },
+    {
+      "games": 64,
+      "seeds": 8,
+      "wins": 49,
+      "winRate": 0.765625,
+      "cluster95": [
+        0.6933381365668699,
+        0.8379118634331301
+      ],
+      "attackerWinRate": 0.6875,
+      "defenderWinRate": 0.84375,
+      "meanIdleScore": 25.078125,
+      "bottomControlRate": 0.78125,
+      "meanLevelGain": 0.359375,
+      "illegal": 0,
+      "failedThrows": 0,
+      "decisionMs": {
+        "median": 0.7246270000005097,
+        "p95": 2.708096999999725,
+        "p99": 3.242258999999649,
+        "max": 4.10329400000046
+      },
+      "discardMs": {
+        "p95": 1.098761000000195,
+        "max": 1.34557599999971
+      },
+      "searchNodesMax": 600,
+      "fallbacks": 0,
+      "searchCutoffs": 0,
+      "budgetFallbacks": 0,
+      "provedClosings": 20,
+      "solvedRoots": 1987,
+      "nodeCutoffs": 5955
+    }
+  ],
+  "validationSeedRange": [
+    5200000,
+    5200007
+  ],
+  "heldoutSeedsUsed": false,
+  "weightsHash": "e5c59aade21869c1d26819ef9252571d33f93efdee5db7cae4d095c2f8138baa",
+  "candidates": [
+    {
+      "name": "current-weights",
+      "fitness": 0.695625,
+      "tacticalFailures": [],
+      "v20": 0.640625,
+      "legacy": 0.796875
+    },
+    {
+      "name": "untrained-tactical",
+      "fitness": 0.6376562499999999,
+      "tacticalFailures": [],
+      "v20": 0.5625,
+      "legacy": 0.796875
+    },
+    {
+      "name": "generation-0",
+      "fitness": 0.6409374999999999,
+      "tacticalFailures": [],
+      "v20": 0.578125,
+      "legacy": 0.78125
+    },
+    {
+      "name": "generation-1",
+      "fitness": 0.6718749999999999,
+      "tacticalFailures": [],
+      "v20": 0.625,
+      "legacy": 0.765625
+    },
+    {
+      "name": "generation-2",
+      "fitness": 0.6926562500000001,
+      "tacticalFailures": [],
+      "v20": 0.640625,
+      "legacy": 0.765625
+    },
+    {
+      "name": "generation-3",
+      "fitness": 0.5765625000000001,
+      "tacticalFailures": [],
+      "v20": 0.484375,
+      "legacy": 0.75
+    },
+    {
+      "name": "generation-4",
+      "fitness": 0.5765625000000001,
+      "tacticalFailures": [],
+      "v20": 0.484375,
+      "legacy": 0.75
+    },
+    {
+      "name": "generation-5",
+      "fitness": 0.605625,
+      "tacticalFailures": [],
+      "v20": 0.53125,
+      "legacy": 0.75
+    }
+  ]
+}

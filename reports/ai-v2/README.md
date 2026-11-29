@@ -13,6 +13,7 @@
 | `validation-{normal,master}.json` | 最终冻结前的档位验证，不能混入正式测试 |
 | `development/` | 开发期探索和消融，含已放弃方案，不用于最终统计 |
 | `raw/*.json.gz` | 同名 JSON 的无损完整版，包含逐次决策计时 |
+| `actions-run-46226659903/` | Node 22 云端成功运行的训练、筛选、独立测试及来源信息；仅归档 actions 新产物，未复制旧报告 |
 
 压缩前的报告完整保存在对应目录的 `raw/`；常规 JSON 保留每局种子、座位、结果和决策数量，便于审阅。可用 `gzip -dc reports/ai-v2/raw/heldout-expert-v20.json.gz` 查看主报告全文。开发期早期报告的算法身份及实验开关可能与最终代码不同，仅作研究记录。
 

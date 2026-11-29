@@ -1,0 +1,60 @@
+{
+  "frozenAt": "2026-11-29",
+  "sourceHash": "89f69af348c22b5eff9da3e8253d0feae2ff728611550e58b9034d130da8e5c6",
+  "legacyHash": "58b4ce644978f04f107684b00b3b5700152a4bc1eda056d281eec67470cdc4e2",
+  "v20Hash": "0399f3476ef21301f2fb6859d26611c2caa40ba640dbcb46c753dd72279d3678",
+  "v20Tag": "ai-v1-v20",
+  "primary": {
+    "difficulty": "expert",
+    "opponent": "v20",
+    "startSeed": 7100000,
+    "seeds": 256,
+    "games": 2048,
+    "rotateSeats": true
+  },
+  "secondary": [
+    {
+      "difficulty": "normal",
+      "opponent": "v20",
+      "startSeed": 7200000,
+      "seeds": 64
+    },
+    {
+      "difficulty": "master",
+      "opponent": "v20",
+      "startSeed": 7300000,
+      "seeds": 64
+    },
+    {
+      "difficulty": "expert",
+      "opponent": "legacy",
+      "startSeed": 7400000,
+      "seeds": 64
+    },
+    {
+      "difficulty": "expert",
+      "opponent": "v20",
+      "fixedTrump": "N",
+      "startSeed": 7500000,
+      "seeds": 32
+    },
+    {
+      "difficulty": "expert",
+      "opponent": "v20",
+      "fixedTrump": "H",
+      "startSeed": 7600000,
+      "seeds": 32
+    }
+  ],
+  "releaseGates": {
+    "primaryMinWinRate": 0.525,
+    "primaryMinCluster95Lower": 0.5,
+    "illegal": 0,
+    "failedThrows": 0,
+    "expertP95MaxMs": 5.5,
+    "normalMinWinRate": 0.48,
+    "masterMinWinRate": 0.5,
+    "legacyMinWinRate": 0.55
+  },
+  "notes": "Frozen before reading these independent results. Eight seat/team variants per seed; confidence grouped by seed, not by individual games. Wall-clock cutoffs may cause small run-to-run changes."
+}

@@ -2,7 +2,8 @@
 export const SUITS=['S','H','C','D'];
 export const names={S:'黑桃',H:'红桃',C:'梅花',D:'方块',N:'无主'};
 export const rankName=n=>({11:'J',12:'Q',13:'K',14:'A',15:'小王',16:'大王'}[n]||String(n));
-export function card(id){if(id==='BJ')return {id,s:'J',r:16};if(id==='SJ')return {id,s:'J',r:15};return {id,s:id[0],r:Number(id.slice(1))};}
+const CARD_DATA=new Map([...SUITS.flatMap(s=>Array.from({length:13},(_,i)=>s+(i+2))),'SJ','BJ'].map(id=>[id,Object.freeze({id,s:id==='BJ'||id==='SJ'?'J':id[0],r:id==='BJ'?16:id==='SJ'?15:Number(id.slice(1))})]));
+export function card(id){return CARD_DATA.get(id)||{id,s:id[0],r:Number(id.slice(1))};}
 export function dunRank(ids){if(!Array.isArray(ids)||ids.length!==4||new Set(ids).size!==4)return 0;const first=card(ids[0]);return SUITS.includes(first.s)&&ids.every(id=>{const c=card(id);return SUITS.includes(c.s)&&c.r===first.r;})?first.r:0;}
 export function followsDun(hand,ids){return SUITS.every(suit=>!hand.some(id=>card(id).s===suit)||ids.some(id=>card(id).s===suit));}
 export function deck(){return [...SUITS.flatMap(s=>Array.from({length:13},(_,i)=>s+(i+2))),'SJ','BJ'];}

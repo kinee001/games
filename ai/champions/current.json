@@ -1,23 +1,35 @@
 {
-  "version": 1,
-  "source": "synthetic-evolution-and-independent-selection",
-  "name": "generation-3",
+  "version": 2,
+  "source": "v20-anchored-synthetic-evolution",
   "weights": {
-    "control": 1.5393517338590113,
-    "points": 0.7519756897556094,
+    "control": 1.4865601293594792,
+    "points": 0.688168880061011,
     "void": 1.8078068347739207,
-    "bottom": 3,
-    "partner": 0.7093695496065395,
+    "bottom": 2.3548520483538637,
+    "partner": 0.7219385218138716,
     "draw": 0.47833807247255655,
-    "discardPoints": 1.023749975715112,
+    "discardPoints": 0.8914771726546368,
     "risk": 1.2006150049807793,
-    "hook": 2.2052132701552747
+    "hook": 2.310178406731591
+  },
+  "weightsHash": "e5c59aade21869c1d26819ef9252571d33f93efdee5db7cae4d095c2f8138baa",
+  "weightsByDifficulty": {
+    "normal": {
+      "control": 1.5393517338590113,
+      "points": 0.7519756897556094,
+      "void": 1.8078068347739207,
+      "bottom": 3,
+      "partner": 0.7093695496065395,
+      "draw": 0.47833807247255655,
+      "discardPoints": 1.023749975715112,
+      "risk": 1.2006150049807793,
+      "hook": 2.2052132701552747
+    }
   },
   "validationSeedRange": [
-    30000,
-    30015
+    5200000,
+    5200031
   ],
-  "heldoutSeedsUsed": false,
-  "weightsHash": "8e9e360bf84c20c67b6abac3409b1d6eeb2a7a86287a0632be6ad330e433085d",
-  "trainingBatch": "training-v3"
+  "selectionReport": "reports/ai-v2/selected-candidate.json",
+  "heldoutSeedsUsed": false
 }

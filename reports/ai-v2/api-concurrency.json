@@ -1,0 +1,20 @@
+{
+  "kind": "in-process-memory-R2-CAS-concurrency",
+  "sourceHash": "89f69af348c22b5eff9da3e8253d0feae2ff728611550e58b9034d130da8e5c6",
+  "legacyHash": "58b4ce644978f04f107684b00b3b5700152a4bc1eda056d281eec67470cdc4e2",
+  "v20Hash": "0399f3476ef21301f2fb6859d26611c2caa40ba640dbcb46c753dd72279d3678",
+  "v20Tag": "ai-v1-v20",
+  "rooms": 8,
+  "simultaneousClientsPerRoom": 4,
+  "waves": 24,
+  "requests": 768,
+  "expectedConflictingWrites": 576,
+  "errors": 0,
+  "duplicateAdvances": 0,
+  "latencyMs": {
+    "p50": 47.97721299999989,
+    "p95": 134.90497899999997,
+    "max": 213.317635
+  },
+  "limitations": "Node in-process simulated R2; excludes WAN latency, actual Cloudflare CPU quotas and multi-isolate load."
+}

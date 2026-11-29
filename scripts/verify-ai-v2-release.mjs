@@ -1,0 +1,7 @@
+import {readFile} from 'node:fs/promises';
+import {sourceIdentity,saveReport} from './evaluate-bots.mjs';
+const root='reports/ai-v2',protocol=JSON.parse(await readFile(root+'/protocol.json')),identity=await sourceIdentity(),files=['heldout-expert-v20.json','heldout-normal-v20.json','heldout-master-v20.json','heldout-expert-legacy.json','heldout-no-trump.json','heldout-hearts.json'],reports=[];
+for(const file of files){const report=JSON.parse(await readFile(root+'/'+file));if(report.sourceHash!==identity.sourceHash||report.v20Hash!==identity.v20Hash)throw new Error('Source or baseline changed since '+file);reports.push(report);}
+if(protocol.sourceHash!==identity.sourceHash)throw new Error('Protocol was frozen for a different source');
+const [main,normal,master,legacy]=reports,g=protocol.releaseGates,checks={sampleSize:main.summary.games>=2048,primaryWin:main.summary.winRate>=g.primaryMinWinRate,primaryConfidence:main.summary.cluster95[0]>g.primaryMinCluster95Lower,legal:reports.every(r=>r.summary.illegal===0&&r.summary.failedThrows===0),cpu:main.summary.decisionMs.p95<=g.expertP95MaxMs,normal:normal.summary.winRate>=g.normalMinWinRate,master:master.summary.winRate>=g.masterMinWinRate,legacy:legacy.summary.winRate>=g.legacyMinWinRate};
+const passed=Object.values(checks).every(Boolean);await saveReport(root+'/release-gate.json',{...identity,passed,checks,files,protocol:'protocol.json',summary:main.summary});console.log(JSON.stringify({passed,checks,winRate:main.summary.winRate,confidence:main.summary.cluster95},null,2));if(!passed)process.exitCode=1;

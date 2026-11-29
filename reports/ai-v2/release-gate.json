@@ -1,0 +1,60 @@
+{
+  "sourceHash": "89f69af348c22b5eff9da3e8253d0feae2ff728611550e58b9034d130da8e5c6",
+  "legacyHash": "58b4ce644978f04f107684b00b3b5700152a4bc1eda056d281eec67470cdc4e2",
+  "v20Hash": "0399f3476ef21301f2fb6859d26611c2caa40ba640dbcb46c753dd72279d3678",
+  "v20Tag": "ai-v1-v20",
+  "passed": true,
+  "checks": {
+    "sampleSize": true,
+    "primaryWin": true,
+    "primaryConfidence": true,
+    "legal": true,
+    "cpu": true,
+    "normal": true,
+    "master": true,
+    "legacy": true
+  },
+  "files": [
+    "heldout-expert-v20.json",
+    "heldout-normal-v20.json",
+    "heldout-master-v20.json",
+    "heldout-expert-legacy.json",
+    "heldout-no-trump.json",
+    "heldout-hearts.json"
+  ],
+  "protocol": "protocol.json",
+  "summary": {
+    "games": 2048,
+    "seeds": 256,
+    "wins": 1092,
+    "winRate": 0.533203125,
+    "cluster95": [
+      0.5162671655530665,
+      0.5501390844469335
+    ],
+    "attackerWinRate": 0.5888671875,
+    "defenderWinRate": 0.4775390625,
+    "meanIdleScore": 34.60205078125,
+    "bottomControlRate": 0.53125,
+    "meanLevelGain": 0.06787109375,
+    "illegal": 0,
+    "failedThrows": 0,
+    "decisionMs": {
+      "median": 0.8826550000012503,
+      "p95": 3.306644000000233,
+      "p99": 4.1831789999996545,
+      "max": 35.76042800000141
+    },
+    "discardMs": {
+      "p95": 1.36894499999471,
+      "max": 9.795215000001917
+    },
+    "searchNodesMax": 600,
+    "fallbacks": 0,
+    "searchCutoffs": 134,
+    "budgetFallbacks": 27,
+    "provedClosings": 375,
+    "solvedRoots": 60476,
+    "nodeCutoffs": 229001
+  }
+}

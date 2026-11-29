@@ -1,0 +1,46 @@
+{
+  "version": 2,
+  "sourceHash": "53c9241249f70951a393293295dd5f8879d1931be4f1d5d60146cceb460b2e39",
+  "legacyHash": "58b4ce644978f04f107684b00b3b5700152a4bc1eda056d281eec67470cdc4e2",
+  "source": "synthetic-evolution-against-frozen-v20",
+  "seed": 20261128,
+  "difficulty": "expert",
+  "opponents": [
+    "v20",
+    "legacy",
+    {
+      "name": "adaptive",
+      "style": "aggressive",
+      "difficulty": "normal"
+    }
+  ],
+  "trainingSeedRange": [
+    4100000,
+    4100155
+  ],
+  "validationSeedRange": [
+    5100000,
+    5100155
+  ],
+  "heldoutSeedsUsed": false,
+  "weights": {
+    "control": 1.247059248058259,
+    "points": 0.8324709124649747,
+    "void": 1.6702469280622687,
+    "bottom": 1.58085806737728,
+    "partner": 0.6243524590344602,
+    "draw": 0.6019368563002905,
+    "discardPoints": 1.1934064877015509,
+    "risk": 1.537035942627089,
+    "hook": 2.3190750026028635
+  },
+  "generationsCompleted": 4,
+  "candidatesEvaluated": 20,
+  "candidatesScreened": 24,
+  "tacticallyRejected": 4,
+  "elapsedMs": 45571.31575,
+  "budgetMinutes": 3,
+  "stoppedByBudget": false,
+  "fitness": 0.6745833333333333,
+  "games": 1536
+}

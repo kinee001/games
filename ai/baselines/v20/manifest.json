@@ -1,0 +1,14 @@
+{
+  "sourceTag": "ai-v1-v20",
+  "sourceCommit": "4d39cf5fe5af92d3978c75e2cdbecd68f0280d33",
+  "originalHashes": {
+    "strategy.mjs": "17d0eae278d265d514e8bf15feef87e8e95b80ffe6b0304c9e5ab5a15aae5535",
+    "strategy-common.mjs": "f0c192939c5c98a260d29c2e245e50e5e21f877fc26571f003a7fe071648ba16",
+    "strategy-belief.mjs": "dffc16d30fea38d2319b750276dbad7e05ed27c0fb0ed22c4b29b472802ba835",
+    "strategy-search.mjs": "7b418bf731c64a7085c3f7fbd59c2f78fdd1815632cb3b4e7f6887678365f03b",
+    "strategy-weights.mjs": "89edeb1af248fb14adcd593deb4cdd2f543ff1ceaedf5e3bc7e23ef0e51da715",
+    "rules.mjs": "3be70ad63e10b00ebc9b423733fcfe9cb0b40c5608a9d32915e0a6557a0aec89",
+    "weights.json": "a79d28ef19b30cd481911fbaf20ebbb87672639b432873f3b347b7e54a351a2e"
+  },
+  "adaptation": "Only the weights JSON import path is relocated; policy and card rules are frozen."
+}

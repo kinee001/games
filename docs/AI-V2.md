@@ -84,4 +84,4 @@ node scripts/select-bot-champion.mjs --training reports/ai-v2/new-training --see
 
 本机 14 个测试文件全部通过，包含 119 个具体用例；新增覆盖冻结基线完整性、推断修正、终局效用、最后跟牌者、20 个两张残局与权威规则穷举对照、长甩收官证明、矛盾模型回退和普通档参数传递。768 次模拟 R2 并发 GET 没有错误或重复推进，详见 [`api-concurrency.json`](../reports/ai-v2/api-concurrency.json)。该检查不包含真实广域网、Cloudflare 配额或多 isolate 压力。
 
-回滚应使用完整旧算法与参数：Git 标签 [`ai-v1-v20`](https://github.com/kinee001/games/tree/ai-v1-v20)。旧线上 v20 保存版本为 `appgprj_6b099271dbe4819198e2ab477e5ddc0f~appgver_b3a32b96c08c8191b80a607f43055f92`，可重新部署。单独换回 `previous.json` 只能回退参数，不能回退算法。第一版历史说明在 [AI.md](AI.md)；第二版发布后另记交付记录。
+回滚应使用完整旧算法与参数：Git 标签 [`ai-v1-v20`](https://github.com/kinee001/games/tree/ai-v1-v20)。旧线上 v20 保存版本为 `appgprj_6b099271dbe4819198e2ab477e5ddc0f~appgver_b3a32b96c08c8191b80a607f43055f92`，可重新部署。单独换回 `previous.json` 只能回退参数，不能回退算法。第一版历史说明在 [AI.md](AI.md)；[第二版 v21 发布与交付记录](AI-V2-DELIVERY.md)。

@@ -1,6 +1,6 @@
 # AI 升级交付记录
 
-> 本文保存第一版 v20 的历史交付与回滚信息。第二次升级的代码及评估见 [AI-V2.md](AI-V2.md)。
+> 本文保存第一版 v20 的历史交付与回滚信息。当前第二版代码及评估见 [AI-V2.md](AI-V2.md)，上线记录见 [AI-V2-DELIVERY.md](AI-V2-DELIVERY.md)。
 
 2026-11-28。代码、合成训练数据、评估报告和运行工具均已提交公开仓库 [kinee001/games](https://github.com/kinee001/games)。
 

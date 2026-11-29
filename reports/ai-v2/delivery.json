@@ -1,0 +1,45 @@
+{
+  "date": "2026-11-29",
+  "status": "succeeded",
+  "url": "https://shengji-friends-table.stoutbike4.chatgpt.site",
+  "siteVersion": 21,
+  "versionId": "appgprj_6b099271dbe4819198e2ab477e5ddc0f~appgver_1dafe7e9d528819197e4087aee1de31a",
+  "deploymentId": "appgdep_6b0bb0afc1b481919390e9fd296fa5f4",
+  "sourceCommit": "63769030cd8f100dacd2a92929a8732aad0c6563",
+  "sourceTag": "ai-v2-v21",
+  "archiveHash": "sha256:37bcf19a163a27d5aa9458eef7f9a86c72967e6f5a242507ae74d0a968aedc24",
+  "pullRequest": 3,
+  "cloudRun": 46226659903,
+  "tests": {
+    "cases": 119,
+    "passed": 119,
+    "failed": 0
+  },
+  "primary": {
+    "opponent": "ai-v1-v20",
+    "games": 2048,
+    "wins": 1092,
+    "winRate": 0.533203125,
+    "cluster95": [
+      0.5162671655530665,
+      0.5501390844469335
+    ]
+  },
+  "frozenEvaluations": {
+    "games": 4096,
+    "illegal": 0,
+    "failedThrows": 0
+  },
+  "browserSmoke": {
+    "room": "549164",
+    "completedTricks": 2,
+    "enteredTrick": 3,
+    "difficulty": "expert",
+    "scope": "Public deployed UI; practice table, bot bid and discard, legal human follows, continuous trick progression. Not a full manual game."
+  },
+  "rollback": {
+    "sourceTag": "ai-v1-v20",
+    "siteVersion": 20,
+    "versionId": "appgprj_6b099271dbe4819198e2ab477e5ddc0f~appgver_b3a32b96c08c8191b80a607f43055f92"
+  }
+}
